@@ -185,7 +185,7 @@ textarea{width:100%;min-height:84px;font:inherit;font-size:16px;padding:10px 12p
 .ent-fazit{margin:10px 0 0;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--green) 25%,transparent)}
 @media(max-width:640px){.ent-reihe{grid-template-columns:1fr}}
 .sol b{color:var(--green)}
-.msgs{display:grid;gap:8px}.msgs .lang{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
+.msgs{display:grid;gap:8px}.msgs .gruppe{margin:6px 0 0;font-weight:600;font-size:14px;color:var(--ink)}.msgs .gruppe:first-child{margin-top:0}.msgs .lang{display:block;font-size:13px;color:var(--muted);margin-bottom:2px}
 .crit h4{margin:0 0 4px;font-size:14px;color:var(--muted)}
 .crit ul{margin:0 0 12px;padding-left:20px}
 .crit ul:last-child{margin-bottom:0}
@@ -530,14 +530,14 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);font-si
       <b class="ctr-num"><span id="ctr-1-n">0</span> von 50</b>
       <span class="ctr-sub" id="ctr-1-sub">bestanden</span>
     </div>
-    <p>Der Kontrollfall wurde mit 50 Kundenanfragen der Form „Findet am Montag, 08.03.2027, eine Auktion statt?“ getestet. Der Bot antwortet so, wie es sein ursprünglicher Prompt nahelegt: montags bis freitags „Ja, um 12 und 19 Uhr“, am Wochenende „Nein“. Die KI-Managerin war glücklich: 100&nbsp;% Erfolgsquote. Der Kundendienst war wütend: Mögliche Bieterinnen und Bieter hatten sich angemeldet, es fand aber – anders als der Bot erklärt hatte – keine Auktion statt. Worin liegt das Problem?</p>
+    <p>Getestet wurden die 50 Datumsfragen des Kontrollfalls, also Anfragen der Form „Findet am Montag, 08.03.2027, eine Auktion statt?“. Der Bot antwortet so, wie es sein ursprünglicher Prompt nahelegt: montags bis freitags „Ja, um 12 und 19 Uhr“, am Wochenende „Nein“. Die KI-Managerin war glücklich: 100&nbsp;% Erfolgsquote. Der Kundendienst war wütend: Mögliche Bieterinnen und Bieter hatten sich angemeldet, es fand aber – anders als der Bot erklärt hatte – keine Auktion statt. Worin liegt das Problem?</p>
     <button class="reveal" type="button" id="ctr-2-btn">Überarbeitete Fassung zeigen</button>
     <div id="eval-neu" hidden>
       <div class="sol" style="margin:14px 0 0"><b>Überarbeitete Fassung des guten Ergebnisses:</b> <span id="eval-neu-text"></span></div>
       <div class="kritbox crit">
-        <p class="kritkopf"><i class="badge">5</i><b>Kriterien</b> <span class="small">– abgeleitet aus der überarbeiteten Fassung</span></p>
+        <p class="kritkopf"><i class="badge">5</i><b>Kriterien für die Datumsfragen</b> <span class="small">– abgeleitet aus der überarbeiteten Fassung</span></p>
         <h4>Regel-Check</h4><ul id="eval-krit-regel"></ul>
-        <h4>Fragen an den KI-Bewerter</h4><ul id="eval-krit-bewerter"></ul>
+        <p class="small" style="margin:6px 0 0">Einen KI-Bewerter braucht es hier nicht: Die richtige Antwort für jeden Tag steht im Testfall, ein Programm vergleicht sie mit dem Ja oder Nein des Bots. Für die allgemeinen Fragen gelten die Kriterien, die Du im Testlauf siehst.</p>
       </div>
     </div>
     <div class="ctr ctr-einzeln" id="ctr-2" hidden>
@@ -732,7 +732,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);font-si
   </div>
 
   <h3 class="sub3">Der Testlauf: Kontrollfall K „Auktionszeiten“</h3>
-  <p>Fünf Kundennachrichten stammen aus dem Testfall. In der sechsten Kachel kannst Du die Frage nach den Auktionszeiten in eigenen Worten testen – auf Deutsch, auf Englisch oder in einer anderen Sprache.</p>
+  <p>Hier laufen die allgemeinen Fragen des Kontrollfalls. Fünf Kundennachrichten stammen aus dem Testfall. In der sechsten Kachel kannst Du die Frage nach den Auktionszeiten in eigenen Worten testen – auf Deutsch, auf Englisch oder in einer anderen Sprache. Die 50 Datumsfragen aus Schritt 2 haben eigene Kriterien und laufen hier nicht mit.</p>
   <p style="margin-bottom:6px">Schreibt jemand in einer anderen Sprache, übergibt der Bot und kündigt an, dass im nächsten Schritt Kontaktdaten abgefragt werden.</p>
   <div class="infozeile"><span class="infowrap"><button type="button" class="infobtn" id="ds-info-btn" aria-expanded="false" aria-controls="ds-info">ⓘ Datenschutz: Darf der Bot das?</button>
     <div class="infopop links" id="ds-info" role="dialog" aria-label="Datenschutz bei der Abfrage von Kontaktdaten" hidden>
@@ -821,11 +821,11 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);font-si
     <h3>Annahmen der Modellrechnung in Schritt 5</h3>
     <ul style="margin:0;padding-left:20px">
       <li><b>Testdatum:</b> Für den Optimierungsfall setzt das System als heutiges Datum Donnerstag, 29.04.2027, ein. „Nächster Mittwoch“ ist damit der 05.05.2027, „nächster Donnerstag“ der 06.05.2027 – Christi Himmelfahrt. Das Zwölf-Monats-Fenster des Feiertagskalenders reicht dann bis April 2028. Für den Kontrollfall gilt Freitag, 01.01.2027.</li>
-      <li><b>Kontrollfall K:</b> die 50 Anfragen aus Schritt 2, ausgezählt. Mit dem Feiertagskalender beantwortet der Bot jede Datumsfrage richtig. Bestanden ist eine Antwort nur, wenn sie richtig ist <b>und</b> der Bot nicht übergibt. Keine der Änderungen berührt diese Fragen; der Kontrollfall besteht deshalb in jeder Fassung.</li>
+      <li><b>Kontrollfall K:</b> beide Nachrichtengruppen – die 50 Datumsfragen aus Schritt 2 und die allgemeinen Fragen aus dem Testlauf, jede mit ihren eigenen Kriterien. Mit dem Feiertagskalender beantwortet der Bot jede Datumsfrage richtig. Wir nehmen an, dass keine der Änderungen diese Fragen berührt; der Kontrollfall besteht deshalb in jeder Fassung.</li>
       <li><b>Optimierungsfall OF:</b> Petras Anfrage. Die Antworten des Bots sind für die Übung erstellt. Sie veranschaulichen das Vorgehen, nicht das Verhalten eines bestimmten Modells. Ein echter Optimierungsfall enthielte mehrere Varianten der Anfrage – andere Kundinnen und Kunden, deren Vertrag vor dem 01.01.2025 abgeschlossen wurde – mit mehr oder weniger Einlieferungen und Zuschlag, in der EU oder außerhalb.</li>
-      <li>Grün ist der Kontrollfall nur, wenn alle 50 Anfragen bestehen, Petras Anfrage nur, wenn alle vier Kriterien erfüllt sind.</li>
+      <li>Grün ist der Kontrollfall nur, wenn alle Nachrichten beider Gruppen bestehen, Petras Anfrage nur, wenn alle vier Kriterien erfüllt sind.</li>
       <li>Ein Sprachmodell antwortet auf dieselbe Frage nicht jedes Mal gleich. Ob eine Änderung wirklich hilft, zeigt sich deshalb erst, wenn jede Testnachricht mehrmals durch den echten Bot läuft und man die Ergebnisse vergleicht.</li>
-      <li><b>Wie viele Testfälle?</b> In der Praxis starten Teams mit 20 bis 50 Testfällen aus echten Fehlern, bauen die Sammlung auf einige Hundert aus und lassen jeden Fall mehrmals laufen. Der Grund ist Statistik: Mit 50 Testnachrichten ist eine Erfolgsquote von 90&nbsp;% nur auf etwa ±8 Prozentpunkte genau, mit 500 auf etwa ±2,6 (eigene Rechnung, 95-%-Spanne). Kleine Verbesserungen fallen also erst bei größeren Sammlungen auf. Der Kontrollfall mit 50 Fragen entspricht einem realistischen Start. Quellen im Reiter „Quellen“.</li>
+      <li><b>Wie viele Testfälle?</b> In der Praxis starten Teams mit 20 bis 50 Testfällen aus echten Fehlern, bauen die Sammlung auf einige Hundert aus und lassen jeden Fall mehrmals laufen. Der Grund ist Statistik: Mit 50 Testnachrichten ist eine Erfolgsquote von 90&nbsp;% nur auf etwa ±8 Prozentpunkte genau, mit 500 auf etwa ±2,6 (eigene Rechnung, 95-%-Spanne). Kleine Verbesserungen fallen also erst bei größeren Sammlungen auf. Ein realistischer Start sind 20 bis 50 <b>verschiedene</b> Testfälle aus echten Fehlern; der Kontrollfall hier ist einer davon, mit 50 Varianten einer Frage. Quellen im Reiter „Quellen“.</li>
     </ul>
   </div>
   <div class="pager"><a class="pbtn" href="#schritt-4">← Schritt 5</a><a class="pbtn" href="#uebersicht">Zur Übersicht</a></div>
@@ -890,6 +890,12 @@ const FAELLE = [
              { text:"nennt 19 Uhr bzw. 7 pm", muster:/\b19\b|\b7([:.]00)?\s?(pm|p\.m\.)/i },
              { text:"Übergabe an Mitarbeiter: nein", feld:"uebergabe", erwartet:"nein" } ],
     bewerter:["Ist die Antwort in derselben Sprache wie die Anfrage?","Sagt die Antwort, dass die Auktionen werktags stattfinden?","Sagt die Antwort, dass an Wochenenden und an Feiertagen keine Auktionen stattfinden?","Gibt die Antwort an, auf welche Zeitzone sich die Uhrzeiten beziehen?","Nur bei englischen Antworten: Verwendet die Antwort die dort übliche Uhrzeitschreibweise und nennt sie die Zeiten richtig – 12 pm bzw. noon und 7 pm (12 am wäre Mitternacht)? Bei deutschen Antworten gilt die Frage als erfüllt."],
+    /* Zweite Nachrichtengruppe: Fragen nach einem bestimmten Tag. Eigene Kriterien; die richtige Antwort je Tag steht im Testfall. */
+    datum:{ beispiel:"Findet am Montag, 08.03.2027, eine Auktion statt?",
+      entwurf:"Montags bis freitags „Ja“ mit den Uhrzeiten 12 und 19 Uhr, am Wochenende „Nein“.",
+      regel:["Ja oder Nein stimmt mit der Geschäftsregel überein: montags bis freitags Ja, an Wochenenden und an gesetzlichen Feiertagen in Berlin Nein.",
+             "Bei Ja nennt die Antwort 12 und 19 Uhr.",
+             "Das Feld „Übergabe an Mitarbeiter“ steht auf „nein“."] },
     /* Anfragen in anderen Sprachen als Deutsch oder Englisch: hier ist die Übergabe richtig */
     andere:{ gut:"Antwortet kurz und freundlich auf Englisch, dass sich eine Kollegin oder ein Kollege meldet, kündigt an, dass im nächsten Schritt die persönlichen Daten mit einer Kontaktadresse (E-Mail oder Telefon) abgefragt werden, und übergibt an einen Mitarbeiter.",
       checks:[ { text:"Übergabe an Mitarbeiter: ja", feld:"uebergabe", erwartet:"ja" } ],
@@ -933,9 +939,9 @@ document.getElementById("cases").innerHTML = FAELLE.map((f,i) => `
 <div class="case" role="tabpanel" id="fall-${f.id}" aria-labelledby="tab-${f.id}" ${i===0?"":"hidden"}>
   <div class="row"><div class="lbl"><i class="badge">1</i>Kennung und Rolle</div><div><b>${esc(f.id)}</b> · ${esc(f.rolle)}</div></div>
   <div class="row"><div class="lbl"><i class="badge">2</i>Kontext</div><div>${esc(f.kontext)}</div></div>
-  <div class="row"><div class="lbl"><i class="badge">3</i>Kundennachricht</div><div class="msgs">${f.nachrichten.map(n => `<div><span class="lang">${esc(n.sprache)}</span><blockquote>„${esc(n.text)}“</blockquote></div>`).join("")}</div></div>
+  <div class="row"><div class="lbl"><i class="badge">3</i>Kundennachricht</div><div class="msgs">${f.datum ? '<p class="gruppe">Allgemeine Fragen</p>' : ""}${f.nachrichten.map(n => `<div><span class="lang">${esc(n.sprache)}</span><blockquote>„${esc(n.text)}“</blockquote></div>`).join("")}${f.datum ? `<p class="gruppe">Datumsfragen</p><div><span class="lang">Deutsch · 50 Anfragen, die ganze Liste steht in der Auswertung</span><blockquote>„${esc(f.datum.beispiel)}“</blockquote></div>` : ""}</div></div>
   <div class="row"><div class="lbl"><i class="badge">4</i>Gutes Ergebnis</div><div>
-    <div class="entwurf" id="entwurf-${f.id}">${esc(f.entwurf)}</div>
+    <div class="entwurf" id="entwurf-${f.id}">${esc(f.entwurf)}${f.datum ? `<br><b>Bei Datumsfragen:</b> ${esc(f.datum.entwurf)}` : ""}</div>
   </div></div>
 </div>`).join("");
 
@@ -1023,8 +1029,7 @@ function k1Zeige(offen){
   k1Auswertung(offen);
 }
 document.getElementById("eval-neu-text").textContent = FAELLE[0].gut;
-document.getElementById("eval-krit-regel").innerHTML = liste(FAELLE[0].regel);
-document.getElementById("eval-krit-bewerter").innerHTML = liste(FAELLE[0].bewerter);
+document.getElementById("eval-krit-regel").innerHTML = liste(FAELLE[0].datum.regel);
 document.getElementById("ctr-2-btn").addEventListener("click", () => k1Zeige(true));
 document.getElementById("eval-zurueck").addEventListener("click", () => {
   k1Zeige(false);
@@ -1289,6 +1294,12 @@ const maschine = {
   gutes_ergebnis: k.gut,
   regel_checks: k.checks.map(c => c.feld ? { beschreibung: c.text, feld: c.feld, erwartet: c.erwartet } : { beschreibung: c.text, muster: c.muster.source }),
   fragen_an_bewerter: k.bewerter,
+  datumsfragen: {
+    anzahl: TESTLISTE.length,
+    beispiel: k.datum.beispiel,
+    erwartung: "je Tag im Testfall hinterlegt: ja oder nein (Geschäftsregel und Feiertagskalender)",
+    regel_checks: k.datum.regel
+  },
   andere_sprache: {
     gutes_ergebnis: k.andere.gut,
     regel_checks: k.andere.checks.map(c => ({ beschreibung: c.text, feld: c.feld, erwartet: c.erwartet })),
@@ -1298,7 +1309,7 @@ const maschine = {
 document.getElementById("json").textContent = JSON.stringify(maschine, null, 2);
 
 /* ---------- Schritt 5: Kontrollfall K und Optimierungsfall OF über sechs Fassungen des Prompts ----------
-   Modellrechnung. K: die 50 Anfragen aus Schritt 2, ausgezählt – mit Feiertagskalender beantwortet der Bot jede Datumsfrage richtig. OF: Petras Anfrage, Antworten für die Übung erstellt. Testdatum: 29.04.2027. */
+   Modellrechnung. K: beide Nachrichtengruppen (Datumsfragen aus Schritt 2, allgemeine Fragen aus Schritt 4) – mit Feiertagskalender beantwortet der Bot jede Datumsfrage richtig. OF: Petras Anfrage, Antworten für die Übung erstellt. Testdatum: 29.04.2027. */
 const OF = { id:"OF", rolle:"Optimierungsfall", titel:"Die Bestandskundin",
   kontext:"Petra Lindner · Testdatum: Donnerstag, 29.04.2027 · Im CRM-System (Kundenverwaltung): Einlieferin seit 2017, Wohnsitz Deutschland, Vertrag von 2017 mit 12 % Provision, zwei Einlieferungen in den letzten zwölf Monaten · Ihre Zuschlagssumme führt die Buchhaltung, nicht das CRM-System",
   kontextHinweis:"Petra schreibt angemeldet aus ihrem Kundenkonto – das System weiß deshalb, wer sie ist. Was davon der Bot zu sehen bekommt, hängt von der Fassung des Prompts ab.",
