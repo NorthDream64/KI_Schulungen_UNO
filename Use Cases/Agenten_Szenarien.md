@@ -1,6 +1,6 @@
 # KI-Agenten-Szenarien
 
-> Fünf spezifizierte Agenten-Prompts als Übungsmaterial für den Praxisblock „Bau von Agenten“.
+> Sechs spezifizierte Agenten-Prompts als Übungsmaterial für den Praxisblock „Bau von Agenten“.
 > Die rechtlichen Hinweise sind allgemeine Information zu Schulungszwecken, keine Rechtsberatung im Einzelfall. Stand: 25.11.2026.
 ---
 
@@ -106,9 +106,33 @@ Akzeptiere, schließe oder stufe kein Risiko automatisch herab, weise es nicht a
 
 ---
 
+## 6 · Agent für ein Entscheidungspaket (einmaliger Arbeitsauftrag)
+
+"Ich möchte, dass du für mich eine Entscheidung der Geschäftsführung vorbereitest: Sollen wir die Bearbeitung unserer Eingangsrechnungen mit einem KI-System unterstützen — und wenn ja, auf welchem Weg? Du arbeitest wie eine Projektleiterin, die recherchiert, rechnet und aufbereitet. Die Entscheidung selbst trifft die Geschäftsführung.
+
+Zur Lage: Wir sind ein mittelständisches Handelsunternehmen mit rund 300 Beschäftigten. Die Buchhaltung bearbeitet etwa 2.500 Eingangsrechnungen im Monat überwiegend von Hand, die IT besteht aus zwei Personen. Innerhalb von zwölf Monaten soll die Durchlaufzeit je Rechnung deutlich sinken, ohne dass die Fehlerquote steigt.
+
+Feste Vorgaben: Arbeite ausschließlich mit erfundenen Beispielbelegen; echte Rechnungen sowie Lieferanten- und Beschäftigtendaten verlassen das Haus nicht. Die Lösung muss mit unserem vorhandenen ERP-System zusammenarbeiten und von zwei Personen zu betreiben sein.
+
+Ich erwarte ein Paket aus fünf Teilen, die zueinander passen:
+
+- eine Entscheidungsvorlage von höchstens drei Seiten, deren erste Seite die Empfehlung, die geprüften Alternativen und die Gründe nennt;
+- eine Marktübersicht mit drei bis fünf Lösungswegen (Standardsoftware, Zusatzmodul zum ERP-System, Eigenbau), jede Angabe zu Anbietern, Funktionen und Preisen mit Quelle und Abrufdatum;
+- eine Wirtschaftlichkeitsrechnung als Tabelle über drei Jahre mit allen Kosten, dem erwarteten Nutzen und dem Zeitpunkt der Amortisation; jede Annahme steht in einer eigenen, änderbaren Zelle;
+- einen Pilotplan über zwölf Wochen mit Meilensteinen, Verantwortlichen, Messgrößen samt Ausgangswert und einem Abbruchkriterium;
+- eine Präsentation für die Geschäftsführung mit höchstens zehn Folien, deren letzte Folie die Entscheidungen nennt, die wir von ihr brauchen.
+
+Lege mir zuerst einen kurzen Arbeitsplan vor und stelle höchstens drei Rückfragen, deren Antwort das Ergebnis wesentlich verändern würde. Arbeite danach weiter, auch wenn ich nicht sofort antworte: Triff vorsichtige Annahmen und führe sie in einer Liste, die ich am Ende bestätigen oder ändern kann. Unterscheide in allen Teilen bestätigte Informationen von Annahmen; was du nicht belegen kannst, kennzeichnest du als offen und nennst den Weg zur Klärung.
+
+Prüfe vor der Abgabe, ob Zahlen und Aussagen in allen fünf Teilen übereinstimmen, ob jede Marktangabe eine Quelle trägt und welche Punkte offen sind. Kennzeichne Fragen zu Datenschutz, Aufbewahrungspflichten und Mitbestimmung als Prüfpunkte für die zuständigen Fachleute und bewerte sie nicht selbst.
+
+Nimm keinen Kontakt zu Anbietern auf, lege keine Konten oder Testzugänge an, löse keine Kosten aus und versende nichts, ohne meine ausdrückliche Freigabe."
+
+---
+
 ## Deine Aufgabe
 
-Wähle mindestens eines der fünf Szenarien. Der Prompt-Text beschreibt, *was* der Agent tun soll — für den Bau fehlt noch, *wie* er es tun soll. Konkretisiere für jeden gewählten Agenten mindestens:
+Wähle mindestens eines der sechs Szenarien. Der Prompt-Text beschreibt, *was* der Agent tun soll — für den Bau fehlt noch, *wie* er es tun soll. Konkretisiere für jeden gewählten Agenten mindestens:
 
 - **Quellen** — welche konkreten Plattformen, Register, Websites, APIs?
 - **Prüfintervall** — wie oft läuft der Agent (täglich, wöchentlich, ereignisgesteuert)?
@@ -123,6 +147,11 @@ Wähle mindestens eines der fünf Szenarien. Der Prompt-Text beschreibt, *was* d
 
 Die ersten acht Angaben stehen mit Checklisten in der Handreichung *Agentische KI-Systeme*, Reiter Einsatz, Schritt 04 „Spezifizieren — die acht Angaben“.
 
+**Szenario 6 ist ein einmaliger Arbeitsauftrag**, kein wiederkehrender Lauf. Prüfintervall und Schwellenwert entfallen dort; legt stattdessen fest:
+
+- **Abnahme** — woran prüft Ihr jedes der fünf Teilergebnisse, bevor es zur Geschäftsführung geht, und wer prüft?
+- **Annahmen** — welche Annahmen darf der Agent selbst treffen, und welche müsst Ihr vorher bestätigen?
+
 Viele Anbieter von KI-Modellen (OpenAI, Anthropic usw.) bieten an, Agenten entweder aus Vorlagen zu nutzen oder selbst zu erstellen. Die Vorlagen — selbst wenn Du sie nicht nutzen möchtest — geben Dir häufig einen Eindruck der Quellen, Schnittstellen und Ausgabeformate, die sinnvoll in einen Agenten integriert werden können.
 
 **Vier Leitfragen an Euer Ergebnis:**
@@ -136,7 +165,9 @@ Viele Anbieter von KI-Modellen (OpenAI, Anthropic usw.) bieten an, Agenten entwe
 
 ## Hinweis
 
-Die fünf Szenarien sind Übungsmaterial für den Praxisblock, keine realen Kundenaufträge. Alle Konkretisierungen (Schwellenwerte, Plattformen, Bewertungsmodelle) sind von den Teilnehmenden selbst zu entwickeln, nicht vorgegeben.
+Die sechs Szenarien sind Übungsmaterial für den Praxisblock, keine realen Kundenaufträge. Alle Konkretisierungen (Schwellenwerte, Plattformen, Bewertungsmodelle) sind von den Teilnehmenden selbst zu entwickeln, nicht vorgegeben.
+
+Szenario 6 folgt im Aufbau (Lage, feste Vorgaben, Ergebnispaket, Arbeitsweise) einem Beispiel bei Ethan Mollick, *Co-Existence: The Next Phase of AI* (2026), Kapitel „How to Work with AI“, S. 58 f. Fall, Vorgaben und Wortlaut sind eigene.
 
 ---
 
