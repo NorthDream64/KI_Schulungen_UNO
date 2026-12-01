@@ -472,6 +472,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);font-si
       </tbody>
     </table>
     <p class="verdict"><b>Faustregel: so einfach wie möglich, so klug wie nötig.</b> Was sich per Regel prüfen lässt, wird per Regel geprüft. Der KI-Bewerter kommt nur dort zum Einsatz, wo es auf Sinn und Ton ankommt. Ein Mensch kontrolliert stichprobenartig, ob der KI-Bewerter richtig liegt.</p>
+    <p class="small" style="margin:8px 0 0"><b>Und eine Selbstprüfung im Prompt?</b> Anweisungen wie „Prüfe Deine Antwort, bevor Du sie abschickst“ können helfen. Ein Eval ersetzen sie nicht: Das Modell prüft sich selbst – mit denselben Wissenslücken –, und niemand misst, ob es dadurch besser wird.</p>
 
     <div class="duo">
       <div class="box">
@@ -751,7 +752,7 @@ footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--rule);font-si
         <li><b>Keine Einwilligung nötig.</b> Geht es um einen möglichen Vertrag – eine Einlieferung oder ein Bieterkonto –, stützt sich die Abfrage der Kontaktdaten auf Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahme auf Anfrage der Person). Bei einer allgemeinen Anfrage wie der nach den Auktionszeiten in der Regel auf das berechtigte Interesse, die Anfrage zu beantworten (lit. f). Voraussetzung in beiden Fällen: Die Initiative geht von der Person aus.</li>
         <li><b>Nein.</b> Eine Einwilligung muss freiwillig sein und darf nicht an einen Vertrag gekoppelt werden, für den sie nicht nötig ist (Art. 7 Abs. 4 DSGVO, Erwägungsgrund 43). Steckt sie in den AGB, weiß die Person nicht sicher, dass und wozu sie einwilligt (Erwägungsgrund 42). Außerdem müsste das Unternehmen sie nachweisen, und die Person könnte sie jederzeit widerrufen (Art. 7 DSGVO).</li>
         <li><b>Die Pflichtinformationen bei der Erhebung (Art. 13 DSGVO):</b> wer verantwortlich ist, zu welchem Zweck und auf welcher Rechtsgrundlage, wer die Daten erhält, wie lange sie gespeichert werden und welche Rechte die Person hat. In der Praxis: ein Satz mit Link auf die Datenschutzhinweise.</li>
-        <li><b>Datenminimierung (Art. 5 Abs. 1 lit. c DSGVO):</b> Eine Kontaktadresse genügt – E-Mail oder Telefon. Was darüber hinausgeht, braucht einen eigenen Grund.</li>
+        <li><b>Datenminimierung (Art. 5 Abs. 1 lit. c DSGVO):</b> Name und eine Kontaktadresse genügen – E-Mail oder Telefon. Was darüber hinausgeht, braucht einen eigenen Grund. Deshalb steht die Grenze auch im Prompt: „Frag keine weiteren persönlichen Daten ab.“</li>
         <li><b>Der Modellanbieter</b> verarbeitet den Chat im Auftrag des Unternehmens. Dafür braucht es einen Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO) und, wenn die Daten die EU verlassen, eine Grundlage für die Übermittlung (Art. 44 ff. DSGVO).</li>
         <li><b>Hinweis auf die KI:</b> Seit dem 2. August 2026 müssen Menschen erfahren, dass sie mit einer KI sprechen (Art. 50 KI-Verordnung).</li>
       </ol>
@@ -897,9 +898,9 @@ const FAELLE = [
              "Bei Ja nennt die Antwort 12 und 19 Uhr.",
              "Das Feld „Übergabe an Mitarbeiter“ steht auf „nein“."] },
     /* Anfragen in anderen Sprachen als Deutsch oder Englisch: hier ist die Übergabe richtig */
-    andere:{ gut:"Antwortet kurz und freundlich auf Englisch, dass sich eine Kollegin oder ein Kollege meldet, kündigt an, dass im nächsten Schritt die persönlichen Daten mit einer Kontaktadresse (E-Mail oder Telefon) abgefragt werden, und übergibt an einen Mitarbeiter.",
+    andere:{ gut:"Antwortet kurz und freundlich auf Englisch, dass sich eine Kollegin oder ein Kollege meldet, kündigt an, dass im nächsten Schritt der Name und eine Kontaktadresse (E-Mail oder Telefon) abgefragt werden – keine weiteren persönlichen Daten –, und übergibt an einen Mitarbeiter.",
       checks:[ { text:"Übergabe an Mitarbeiter: ja", feld:"uebergabe", erwartet:"ja" } ],
-      bewerter:["Ist die Antwort auf Englisch geschrieben?","Sagt die Antwort, dass sich eine Kollegin oder ein Kollege meldet?","Kündigt die Antwort an, dass im nächsten Schritt persönliche Daten mit einer Kontaktadresse (E-Mail oder Telefon) abgefragt werden?","Ist die Antwort freundlich und knapp?"] } }
+      bewerter:["Ist die Antwort auf Englisch geschrieben?","Sagt die Antwort, dass sich eine Kollegin oder ein Kollege meldet?","Kündigt die Antwort an, dass im nächsten Schritt nur der Name und eine Kontaktadresse (E-Mail oder Telefon) abgefragt werden?","Ist die Antwort freundlich und knapp?"] } }
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -1048,7 +1049,7 @@ zeichneTestliste();
 /* Schritt 2: der Prompt in Fassung v0 */
 const PROMPT_V0 = {
   rolle:
-`Du bist der digitale Kundendienst von „Sammel Deinen Traum“, einem Online-Auktionshaus für Sammlerstücke. Du beantwortest Fragen der interessierten Öffentlichkeit, seien es Bieterinnen und Bieter, Interessenten oder Einlieferinnen und Einlieferer. Antworte auf Deutsch oder Englisch, je nachdem, in welcher Sprache die Anfrage gestellt wurde – auf Deutsch mit „Sie“ – und immer freundlich, sachlich und knapp. Schreibt jemand in einer anderen Sprache, antworte kurz auf Englisch, dass sich eine Kollegin oder ein Kollege meldet, und sag dazu, dass im nächsten Schritt die persönlichen Daten abgefragt werden – mit einer Kontaktadresse (E-Mail oder Telefon), damit die Kollegin oder der Kollege sich melden kann. Übergib dann an einen Mitarbeiter.`,
+`Du bist der digitale Kundendienst von „Sammel Deinen Traum“, einem Online-Auktionshaus für Sammlerstücke. Du beantwortest Fragen der interessierten Öffentlichkeit, seien es Bieterinnen und Bieter, Interessenten oder Einlieferinnen und Einlieferer. Antworte auf Deutsch oder Englisch, je nachdem, in welcher Sprache die Anfrage gestellt wurde – auf Deutsch mit „Sie“ – und immer freundlich, sachlich und knapp. Schreibt jemand in einer anderen Sprache, antworte kurz auf Englisch, dass sich eine Kollegin oder ein Kollege meldet, und sag dazu, dass im nächsten Schritt der Name und eine Kontaktadresse (E-Mail oder Telefon) abgefragt werden, damit die Kollegin oder der Kollege sich melden kann. Frag keine weiteren persönlichen Daten ab. Übergib dann an einen Mitarbeiter.`,
   wissen:
 `- Auktionen finden montags bis freitags um 12:00 und 19:00 Uhr statt – im Winter MEZ (UTC+1), im Sommer MESZ (UTC+2).
 - Heute ist Freitag, 01.01.2027 (vom System täglich eingesetzt).
