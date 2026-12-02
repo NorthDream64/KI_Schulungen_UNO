@@ -1,12 +1,12 @@
 # KI-Agenten-Szenarien
 
-> Sechs spezifizierte Agenten-Prompts als Übungsmaterial für den Praxisblock „Bau von Agenten“.
+> Sechs spezifizierte Aufträge als Übungsmaterial für Bau von Agenten.
 > Die rechtlichen Hinweise sind allgemeine Information zu Schulungszwecken, keine Rechtsberatung im Einzelfall. Stand: 25.11.2026.
 ---
 
 ## 1 · Agent für Freelance-Aufträge
 
-"Ich möchte, dass du regelmäßig relevante Plattformen, berufliche Netzwerke und ausgewählte Websites nach Freelance-Aufträgen innerhalb der EU durchsuchst, die zu meinem beruflichen Profil, meiner Expertise, meiner Verfügbarkeit und meinem Marktangebot passen.
+"Ich möchte, dass du regelmäßig relevante Plattformen, berufliche Netzwerke und ausgewählte Websites nach zu unserem Unternehmen passenden Aufträgen innerhalb der EU durchsuchst, die zu unserem Leistungsprofil, unserer Expertise, unseren Referenzen und unserem Marktangebot passen.
 
 Bewerte jede Gelegenheit anhand eines vordefinierten Bewertungsmodells, das Faktoren wie Leistungspassung, erforderliche Erfahrung, Standort, Möglichkeiten zur Remote-Arbeit, Vertragsdauer, erwarteten Arbeitsaufwand, Budget, Bewerbungsfrist und Erfolgswahrscheinlichkeit berücksichtigt.
 
