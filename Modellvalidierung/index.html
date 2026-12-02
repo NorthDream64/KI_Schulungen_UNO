@@ -386,11 +386,14 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
      <tr class="unter"><td>Detailprüfungen (eingeladen = TP + FP)</td><td id="kInv">–</td></tr>
      <tr><td>Kosten der Detailprüfung (×&nbsp;100&nbsp;€)</td><td id="kCost">–</td></tr>
      <tr class="unter"><td>Übersehene geeignete Bewerbende (FN)</td><td id="kFN">–</td></tr>
-     <tr><td>Kosten der übersehenen Geeigneten (×&nbsp;100&nbsp;€)</td><td id="kFNc">–</td></tr>
+     <tr><td>Kosten der übersehenen Geeigneten (×&nbsp;250&nbsp;€)</td><td id="kFNc">–</td></tr>
      <tr class="summe"><td>Summe je Stelle</td><td id="kSum">–</td></tr>
+     <tr class="unter"><td>Zum Vergleich: niemanden einladen</td><td id="kNull">–</td></tr>
      <tr class="unter"><td>Zum Vergleich: alles von Hand</td><td>66.000 €</td></tr>
     </table>
-    <p class="note" style="margin-top:.4rem;"><b>Kosten der KI-Anwendung:</b> 0,25&nbsp;€ je Bewerbung bei unter 10.000 Bewerbungen insgesamt im Jahr.<br><b>Kosten pro entgangene geeignete Bewerbung:</b> Die Geschäftsführung möchte verhindern, dass hier ausschließlich Anreize in eine Richtung gesetzt werden, und hat die Kosten mit 100&nbsp;€ angesetzt.</p>
+    <p class="note" style="margin-top:.4rem;"><b>Kosten der KI-Anwendung:</b> 0,25&nbsp;€ je Bewerbung bei unter 10.000 Bewerbungen insgesamt im Jahr.<br><b>Kosten pro übersehener geeigneter Bewerbung:</b> Eine übersehene geeignete Person kostet mehr als eine Detailprüfung — sie kostet eine längere Vakanz, eine Neuausschreibung oder am Ende eine schwächere Besetzung. Die Geschäftsführung setzt dafür 250&nbsp;€ an.</p>
+    <p class="note" style="margin-top:.4rem;"><b>Woraus die Summe besteht.</b> Sie zerfällt in drei Teile: einen <b>festen Sockel</b> — das Werkzeug und die Detailprüfung aller tatsächlich Geeigneten, der bleibt gleich, egal wo der Regler steht —, dazu <b>100&nbsp;€ je Fehlalarm</b> und <b>150&nbsp;€ Aufschlag</b> für jede übersehene geeignete Person. Nur diese beiden letzten Teile bewegen sich.</p>
+    <p class="note" style="margin-top:.4rem;"><b>Die Probe aufs Exempel.</b> Vergleicht die Summe mit der Zeile „niemanden einladen“. Dreht den Regler ganz nach rechts und schaut, was passiert. Eine Kostenrechnung, in der das Ziel — die besetzte Stelle — nicht vorkommt, hat ihr Minimum immer beim Nichtstun.</p>
    </div>
   </div>
  </div> 
@@ -756,8 +759,11 @@ function renderMetrics(){
  $('kKI').textContent=eur(nB*0.25);
  $('kCost').textContent=eur(inv*100);
  $('kFN').textContent=s.fn.toLocaleString('de-DE');
- $('kFNc').textContent=eur(s.fn*100);
- $('kSum').textContent=eur(nB*0.25+inv*100+s.fn*100);
+ $('kFNc').textContent=eur(s.fn*250);
+ $('kSum').textContent=eur(nB*0.25+inv*100+s.fn*250);
+ // Probe aufs Exempel: niemanden einladen. TP+FN ist die Zahl der tatsächlich Geeigneten
+ // und über alle Schwellen konstant, deshalb ist diese Zeile eine feste Zahl.
+ $('kNull').textContent=eur(nB*0.25+(s.tp+s.fn)*250);
  // bias
  $('selM').style.width=pct(s.sel_m); $('selW').style.width=pct(s.sel_w);
  $('selMv').textContent=pct(s.sel_m); $('selWv').textContent=pct(s.sel_w);
