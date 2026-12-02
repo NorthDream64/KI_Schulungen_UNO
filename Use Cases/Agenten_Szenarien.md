@@ -12,15 +12,15 @@
 >
 > Er soll regelmäßig öffentliche und private Ausschreibungen innerhalb der EU sowie relevante Plattformen, berufliche Netzwerke und ausgewählte Websites nach Aufträgen durchsuchen, die zu unserem Leistungsprofil, unserer Expertise, unseren Referenzen, unserer Kapazität und unserem Marktangebot passen. Wo Ausschreibungsunterlagen vorliegen, soll er sie prüfen.
 >
-> Jede Gelegenheit bewertet er nach einem Modell, das wir vorher festlegen. Hinein gehören mindestens: Leistungspassung und erforderliche Erfahrung, zwingende Anforderungen und Eignungskriterien, erforderliche Zertifizierungen, Standort, geografische Einschränkungen und Möglichkeit zur Remote-Arbeit, Vertragsdauer, Lieferzeiten und erwarteter Arbeitsaufwand, Budget oder Auftragswert, kommerzielle Bedingungen, Frist, strategische Passung, Lieferrisiken und Erfolgswahrscheinlichkeit. Daraus entwickelt er ein einfaches Anzeigesystem, das mir sofort optisch Auskunft über die Gesamtattraktivität der Ausschreibung gibt.
+> Jede Gelegenheit bewertet er nach einem Modell, das wir vorher festlegen. Hinein gehören mindestens: Leistungspassung und erforderliche Erfahrung, zwingende Anforderungen und Eignungskriterien, erforderliche Zertifizierungen, Standort, geografische Einschränkungen und Möglichkeit zur Remote-Arbeit, Vertragsdauer, Lieferzeiten und erwarteter Arbeitsaufwand, Budget oder Auftragswert, kommerzielle Bedingungen, Frist, strategische Passung, Lieferrisiken und Erfolgswahrscheinlichkeit. Das Ergebnis will ich auf einen Blick sehen: eine einfache Anzeige, etwa eine Ampel, für die Gesamtattraktivität jeder Gelegenheit.
 >
-> Was wir objektiv nicht erfüllen können, sortiert er aus. Den Rest ordnet er nach Gesamtattraktivität und zeigt mir Lücken und Unsicherheiten. Ich will dabei klar sehen, was bestätigt ist und was Annahme oder fehlende Information.
+> Gelegenheiten, deren Muss-Kriterien wir nicht erfüllen können, sortiert er aus und nennt mir den Grund. Den Rest ordnet er nach Gesamtattraktivität und zeigt mir Lücken und Unsicherheiten. Ich will dabei klar sehen, was bestätigt ist und was Annahme oder fehlende Information.
 >
 > Doppelte Einträge will ich nicht. Ändert sich etwas — Status, Anforderungen, Nachträge, Fristen, Klarstellungen, zusätzliche Unterlagen —, aktualisiert er den vorhandenen Eintrag.
 >
 > Für jede Gelegenheit in der engeren Auswahl brauche ich: Quelle, Veröffentlichungsdatum, Auftraggeber oder Vergabestelle, Frist, geschätzten Auftragswert, die wichtigsten Anforderungen, die Bewertung, die wesentlichen Risiken und eine kurze Empfehlung mit Begründung — anbieten oder nicht.
 >
-> Liegt eine Gelegenheit über einem bestimmten Attraktivitätswert, bekomme ich eine E-Mail und ein vorbereitetes Paket auf Grundlage unseres freigegebenen Profils: eine Zusammenfassung, den Abgleich der Anforderungen mit dem, was wir erfüllen, die Liste der benötigten Nachweise und der noch fehlenden Informationen oder Unterlagen, die zentralen Rückfragen und einen ersten Entwurf für Angebot oder Anschreiben.
+> Liegt eine Gelegenheit über dem festgelegten Attraktivitätswert (Schwellenwert), bekomme ich eine E-Mail und ein vorbereitetes Paket auf Grundlage unseres freigegebenen Profils: eine Zusammenfassung, den Abgleich der Anforderungen mit dem, was wir erfüllen, die Liste der benötigten Nachweise und der noch fehlenden Informationen oder Unterlagen, die zentralen Rückfragen und einen ersten Entwurf für Angebot oder Anschreiben.
 >
 > Eine Grenze gilt ohne Ausnahme: Der Agent reicht kein Angebot und keine Bewerbung ein, geht keine verbindlichen Verpflichtungen ein und kontaktiert weder Auftraggeber noch Vergabestelle ohne meine ausdrückliche Freigabe.
 
