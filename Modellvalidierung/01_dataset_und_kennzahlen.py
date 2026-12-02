@@ -41,7 +41,7 @@ interview  = np.clip(rng.normal(60, 15, N), 0, 100)      # Interview 0-100 (echt
 erfahrung  = np.clip(0.45*(alter_jahre - 20) + rng.normal(0, 3.5, N), 0, 40)
 
 # Proxy-Merkmal: Karrierelücke (Monate). Historisch bei Frauen im Schnitt deutlich größer
-# (vgl. Elterngeld-Bezugsdauer: Mütter ca. 10-12 Monate, Väter ca. 3-4 Monate — Destatis 2024/2025;
+# (vgl. Elterngeld-Bezugsdauer: Mütter 14,8 Monate, Väter 3,7 Monate geplant — Destatis, Geburten 2023;
 # OECD 2025: Frauen nehmen häufiger und längere familienbedingte Erwerbsunterbrechungen).
 # Es ist der "Stellvertreter", über den das Geschlecht ins Modell zurückleckt,
 # selbst wenn man die Spalte Geschlecht weglässt.

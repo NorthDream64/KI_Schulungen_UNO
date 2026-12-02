@@ -86,7 +86,9 @@ vollständig füllen, weil die Verzerrung **absichtlich gesetzt** wurde:
   Monate größer angesetzt. Dadurch gelangt das Geschlecht zurück ins Modell, **auch wenn man
   die Spalte `geschlecht` entfernt** — das ist der Kern des Reiters *Mögliche Maßnahmen* im Lab.
   Der Größenunterschied ist an reale Größenordnungen angelehnt: Nach Angaben des Statistischen
-  Bundesamts beziehen Mütter im Schnitt rund 10–12 Monate Elterngeld, Väter rund 3–4 Monate.
+  Bundesamts planten Mütter 2023 im Schnitt rund 14,8 Monate Elterngeldbezug, Väter rund 3,7
+  Monate; die Differenz von rund elf Monaten entspricht dem hier angesetzten Unterschied.
+  Bezugsmonate sind dabei nicht dasselbe wie Monate ohne Erwerbstätigkeit.
 
 **Was der Bestand nicht abbildet:** Geschlecht jenseits einer binären Erfassung · Branche,
 Region, Position · Bewerbungen, die vor der Erfassung ausgesiebt wurden · alles, was reale
