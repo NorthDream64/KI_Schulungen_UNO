@@ -1,6 +1,6 @@
 # KI-Agenten-Szenarien
 
-> Vier spezifizierte Aufträge als Übungsmaterial für den Bau von Agenten. In jedem Auftrag wendet sich eine Vorgesetzte oder ein Vorgesetzter an Dich; lösen sollst Du ihn mit einem agentischen KI-System.
+> Drei spezifizierte Aufträge als Übungsmaterial für den Bau von Agenten. In jedem Auftrag wendet sich eine Vorgesetzte oder ein Vorgesetzter an Dich; lösen sollst Du ihn mit einem agentischen KI-System.
 > Die rechtlichen Hinweise sind allgemeine Information zu Schulungszwecken, keine Rechtsberatung im Einzelfall. Stand: 25.11.2026.
 ---
 
@@ -12,7 +12,7 @@
 >
 > Er soll regelmäßig öffentliche und private Ausschreibungen innerhalb der EU sowie relevante Plattformen, berufliche Netzwerke und ausgewählte Websites nach Aufträgen durchsuchen, die zu unserem Leistungsprofil, unserer Expertise, unseren Referenzen, unserer Kapazität und unserem Marktangebot passen. Wo Ausschreibungsunterlagen vorliegen, soll er sie prüfen.
 >
-> Jede Gelegenheit bewertet er nach einem Modell, das wir vorher festlegen. Hinein gehören mindestens: Leistungspassung und erforderliche Erfahrung, zwingende Anforderungen und Eignungskriterien, erforderliche Zertifizierungen, Standort, geografische Einschränkungen und Möglichkeit zur Remote-Arbeit, Vertragsdauer, Lieferzeiten und erwarteter Arbeitsaufwand, Budget oder Auftragswert, kommerzielle Bedingungen, Frist, strategische Passung, Lieferrisiken und Erfolgswahrscheinlichkeit. Das Ergebnis will ich auf einen Blick sehen: eine einfache Anzeige, etwa eine Ampel, für die Gesamtattraktivität jeder Gelegenheit.
+> Jede Gelegenheit bewertet er nach einem Modell, das wir vorher festlegen. Hinein gehören mindestens: Leistungspassung und erforderliche Erfahrung, Muss-Kriterien und Eignungskriterien, erforderliche Zertifizierungen, Standort, geografische Einschränkungen und Möglichkeit zur Remote-Arbeit, Vertragsdauer, Lieferzeiten und erwarteter Arbeitsaufwand, Budget oder Auftragswert, kommerzielle Bedingungen, Frist, strategische Passung, Lieferrisiken und Erfolgswahrscheinlichkeit. Das Ergebnis will ich auf einen Blick sehen: eine einfache Anzeige, etwa eine Ampel, für die Gesamtattraktivität jeder Gelegenheit.
 >
 > Gelegenheiten, deren Muss-Kriterien wir nicht erfüllen können, sortiert er aus und nennt mir den Grund. Den Rest ordnet er nach Gesamtattraktivität und zeigt mir Lücken und Unsicherheiten. Ich will dabei klar sehen, was bestätigt ist und was Annahme oder fehlende Information.
 >
@@ -26,25 +26,7 @@
 
 ---
 
-## 2 · Auftrag: Vertriebschancen bei Zielkunden früh erkennen
-
-*Dein Vorgesetzter, der Vertriebsleiter, schreibt Dir:*
-
-> Wir merken zu spät, wenn bei unseren Zielkunden Bedarf entsteht. Bau bitte einen Agenten, der unsere festgelegte Liste von Zielunternehmen auf glaubwürdige Ereignisse beobachtet, die auf einen aktuellen oder entstehenden Bedarf an unseren Leistungen hindeuten.
->
-> Solche Signale sind unter anderem Führungswechsel, Finanzierungsrunden, Fusionen oder Übernahmen, geografische Expansion, neue Produkte oder Projekte, strategische Ankündigungen, Technologieinvestitionen, Stellenausschreibungen, operative Probleme, regulatorische Herausforderungen und andere bedeutende Geschäftsentwicklungen.
->
-> Jedes Signal soll er bewerten: Verlässlichkeit der Quelle, Relevanz für unser Angebot, Aktualität, Dringlichkeit, geschätztes kommerzielles Potenzial und Stärke des abgeleiteten Kundenbedarfs. Ich will verifizierte Fakten von Annahmen getrennt sehen, jede Einschätzung mit Begründung.
->
-> Zusammenhängende Signale fasst er zusammen; mehrere Meldungen zum selben Vorgang will ich nicht. Für jedes Zielunternehmen pflegt er eine aktuelle Historie der erkannten Gelegenheiten.
->
-> Überschreitet ein Signal oder eine Kombination von Signalen unseren Schwellenwert, bekomme ich eine E-Mail und ein Account-Briefing: die relevanten Entwicklungen, der wahrscheinliche Geschäftsbedarf, mögliche Ansprechpersonen und Beteiligte, ein Vorschlag für unsere Wertargumentation, eine empfohlene Kontaktstrategie und ein Entwurf für eine persönliche Ansprache.
->
-> Drei Grenzen gelten ohne Ausnahme. Der Agent kontaktiert das Unternehmen nicht und versendet die Ansprache nicht ohne meine ausdrückliche Freigabe. Er verwendet personenbezogene Daten nur aus rechtlich geprüften Quellen und fügt ohne meine Freigabe keine aus anderen Quellen hinzu. Und eine Werbe-E-Mail geht nur hinaus, wenn die Einwilligung der Empfängerin oder des Empfängers vorliegt.
-
----
-
-## 3 · Auftrag: Regulatorische und rechtliche Entwicklungen zu KI beobachten
+## 2 · Auftrag: Regulatorische und rechtliche Entwicklungen zu KI beobachten
 
 *Du bist KI-Beauftragte oder KI-Beauftragter. Dein Geschäftsführer schreibt Dir:*
 
@@ -64,7 +46,7 @@
 
 ---
 
-## 4 · Auftrag: Eine Entscheidung der Geschäftsführung vorbereiten (einmaliger Arbeitsauftrag)
+## 3 · Auftrag: Eine Entscheidung der Geschäftsführung vorbereiten (einmaliger Arbeitsauftrag)
 
 *Deine Vorgesetzte, die kaufmännische Leiterin, schreibt Dir:*
 
@@ -92,7 +74,7 @@
 
 ## Deine Aufgabe
 
-Wähle mindestens einen der vier Aufträge. Der Auftrag sagt, *was* gebraucht wird — für den Bau fehlt noch, *wie* der Agent es tun soll. Übersetze den Auftrag in eine Anweisung an den Agenten und konkretisiere für jeden gewählten Auftrag mindestens:
+Wähle mindestens einen der drei Aufträge. Der Auftrag sagt, *was* gebraucht wird — für den Bau fehlt noch, *wie* der Agent es tun soll. Übersetze den Auftrag in eine Anweisung an den Agenten und konkretisiere für jeden gewählten Auftrag mindestens:
 
 - **Quellen** — welche konkreten Plattformen, Register, Websites, APIs?
 - **Prüfintervall** — wie oft läuft der Agent (täglich, wöchentlich, ereignisgesteuert)?
@@ -107,7 +89,7 @@ Wähle mindestens einen der vier Aufträge. Der Auftrag sagt, *was* gebraucht wi
 
 Die ersten acht Angaben stehen mit Checklisten in der Handreichung *Agentische KI-Systeme*, Reiter Einsatz, Schritt 04 „Spezifizieren — die acht Angaben“.
 
-**Auftrag 4 ist ein einmaliger Arbeitsauftrag**, kein wiederkehrender Lauf. Prüfintervall und Schwellenwert entfallen dort; legt stattdessen fest:
+**Auftrag 3 ist ein einmaliger Arbeitsauftrag**, kein wiederkehrender Lauf. Prüfintervall und Schwellenwert entfallen dort; legt stattdessen fest:
 
 - **Abnahme** — woran prüft Ihr jedes der fünf Teilergebnisse, bevor es zur Geschäftsführung geht, und wer prüft?
 - **Annahmen** — welche Annahmen darf der Agent selbst treffen, und welche müsst Ihr vorher bestätigen?
@@ -125,9 +107,9 @@ Viele Anbieter von KI-Modellen (OpenAI, Anthropic usw.) bieten an, Agenten entwe
 
 ## Hinweis
 
-Die vier Aufträge sind Übungsmaterial für den Bau von Agenten, keine realen Aufträge; Unternehmen, Personen und Zahlen sind erfunden. Alle Konkretisierungen (Schwellenwerte, Plattformen, Bewertungsmodelle) sind von den Teilnehmenden selbst zu entwickeln, nicht vorgegeben.
+Die drei Aufträge sind Übungsmaterial für den Bau von Agenten, keine realen Aufträge; Unternehmen, Personen und Zahlen sind erfunden. Alle Konkretisierungen (Schwellenwerte, Plattformen, Bewertungsmodelle) sind von den Teilnehmenden selbst zu entwickeln, nicht vorgegeben.
 
-Auftrag 4 folgt im Aufbau (Lage, feste Vorgaben, Ergebnispaket, Arbeitsweise) einem Beispiel bei Ethan Mollick, *Co-Existence: The Next Phase of AI* (2026), Kapitel „How to Work with AI“, S. 58 f. Fall, Vorgaben und Wortlaut sind eigene.
+Auftrag 3 folgt im Aufbau (Lage, feste Vorgaben, Ergebnispaket, Arbeitsweise) einem Beispiel bei Ethan Mollick, *Co-Existence: The Next Phase of AI* (2026), Kapitel „How to Work with AI“, S. 58 f. Fall, Vorgaben und Wortlaut sind eigene.
 
 ---
 
