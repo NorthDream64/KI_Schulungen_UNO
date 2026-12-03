@@ -21,7 +21,7 @@ Wochenumsätze von acht Tankstellen einer luxemburgischen Kette, nach Warengrupp
 | Datei | Zweck | Für wen |
 |---|---|---|
 | **DATA_CARD.md** | Beschreibung des Datenbestands nach dem Muster einer Data Card: Herkunft, Erzeugung, Abdeckung und **die absichtlich eingebauten Verzerrungen**. | Alle — Grundlage für den Reiter *Quellen* im Werkzeug |
-| **index.html** | Im Browser öffnen. Fünf Reiter: *Ausgangssituation*, *Confusion Matrix* (Schwelle, Precision, Recall, F1-Score, Kosten), *Mögliche Maßnahmen* (Bias je Gruppe, Proxy-Falle), *Generalisierung* (Tankstellen-Fall, drei Modelle im Vergleich: zu grob, passend, zu fein; Extrapolation), *Quellen*. **Kein Setup.** | Teilnehmende (Haupt-Werkzeug) |
+| **index.html** | Im Browser öffnen. Fünf Reiter: *Ausgangssituation*, *Confusion Matrix* (Schwelle, Accuracy, Precision, Recall, F1-Score, Kosten), *Mögliche Maßnahmen* (Bias je Gruppe, Proxy-Falle), *Generalisierung* (Tankstellen-Fall, drei Modelle im Vergleich: zu grob, passend, zu fein; Extrapolation), *Quellen*. **Kein Setup.** | Teilnehmende (Haupt-Werkzeug) |
 | **02_demo_erklaert.py** | Zum Live-Vorführen: lädt den Datensatz und erklärt alles in einfacher Sprache im Terminal. | Dozent / Neugierige |
 | **01_dataset_und_kennzahlen.py** | Erzeugt den Datensatz neu und berechnet alle Kennzahlen. | zum Nachbauen/Anpassen |
 | **bewerber_screening.csv** | Der Datensatz (2000 Zeilen). | — |

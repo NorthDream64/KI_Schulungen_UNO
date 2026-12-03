@@ -142,6 +142,10 @@ input[type=range]{flex:1;min-width:220px;accent-color:var(--teal);}
 .met .k{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:.1rem;}
 .met .d{font-size:11px;color:var(--muted);margin-top:.25rem;line-height:1.35;}
 .met .s{font-size:10.5px;font-weight:700;color:var(--teal);margin-top:.4rem;padding-top:.35rem;border-top:1px solid var(--rule);line-height:1.3;}
+.met .rz{font-family:'DM Mono',monospace;font-size:10.5px;color:var(--ink);margin-top:.35rem;line-height:1.4;}
+.z-tp{color:#2a5c3f;font-weight:700;}.z-tn{color:#3a6b8a;font-weight:700;}.z-fp{color:#a06a2a;font-weight:700;}.z-fn{color:#8a2a2a;font-weight:700;}
+.met-f{position:relative;margin-top:.8rem;}
+.met-f .toggle{position:absolute;top:.55rem;right:.6rem;}
 .note{font-size:12.5px;color:var(--muted);margin-top:.7rem;line-height:1.5;}
 .bar-row{display:grid;grid-template-columns:80px 1fr 52px;align-items:center;gap:.5rem;margin-bottom:.45rem;font-size:12.5px;}
 .bar-track{background:var(--phase);border:1px solid var(--rule);border-radius:100px;height:16px;overflow:hidden;}
@@ -343,7 +347,7 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
 <section class="tab-panel" id="reiter-matrix">
 <!-- METRIKEN -->
 <div class="sec">
- <div class="sec-t">Schwellenwert, Konfusionsmatrix &amp; <b>Precision / Recall / F1-Score</b></div>
+ <div class="sec-t">Schwellenwert, Konfusionsmatrix &amp; <b>Accuracy / Precision / Recall / F1-Score</b></div>
  <div class="ctrl">
   <label>Einladungsschwelle</label>
   <input type="range" id="thr" min="0" max="18" value="9" step="1">
@@ -382,16 +386,17 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
     <div class="cell fp"><span class="n" id="fp">0</span><span class="c">Fehlalarm (FP)</span></div>
     <div class="cell tn"><span class="n" id="tn">0</span><span class="c">Richtig abgelehnt (TN)</span></div>
    </div>
-   <p class="note" style="margin-top:.6rem;"><b>Woran „geeignet“ hier gemessen wird.</b> Die Spalte, gegen die gezählt wird, ist die <em>historische Einstellungsentscheidung</em> — nicht die Eignung. Precision und Recall sagen also, wie gut das Modell die alten Entscheidungen nachbildet. Steckt in diesen Entscheidungen eine Verzerrung, messen beide Kennzahlen sie mit.</p>
+   <p class="note" style="margin-top:.6rem;"><b>Woran „geeignet“ hier gemessen wird.</b> Die Spalte, gegen die gezählt wird, ist die <em>historische Einstellungsentscheidung</em> — nicht die Eignung. Accuracy, Precision und Recall sagen also, wie gut das Modell die alten Entscheidungen nachbildet. Steckt in diesen Entscheidungen eine Verzerrung, messen alle drei Kennzahlen sie mit.</p>
+   <div class="met met-f">
+    <span class="toggle"><button id="b1" class="on">F1</button><button id="b2">F2</button></span>
+    <div class="v" id="mF">0</div><div class="k" id="mFk">F1</div><div class="d" id="mFd">Eine Zahl, die beide Aspekte berücksichtigt</div><div class="rz" id="rF"></div><div class="s" id="mFs">Sicht der Geschäftsführung</div>
+   </div>
   </div>
   <div>
-   <div style="display:flex;justify-content:flex-end;margin-bottom:.5rem;">
-    <span class="toggle"><button id="b1" class="on">F1</button><button id="b2">F2</button></span>
-   </div>
    <div class="metrics">
-    <div class="met"><div class="v" id="mPrec">0</div><div class="k">Precision</div><div class="d">Von den <em>Empfohlenen</em> historisch eingestellt</div><div class="s">Sicht der Personalabteilung</div></div>
-    <div class="met"><div class="v" id="mRec">0</div><div class="k">Recall</div><div class="d">Von den <em>Geeigneten</em> gefunden</div><div class="s">Sicht der Fachbereiche</div></div>
-    <div class="met"><div class="v" id="mF">0</div><div class="k" id="mFk">F1</div><div class="d" id="mFd">Eine Zahl, die beide Aspekte berücksichtigt</div><div class="s" id="mFs">Sicht der Geschäftsführung</div></div>
+    <div class="met"><div class="v" id="mAcc">0</div><div class="k">Accuracy</div><div class="d">Von <em>allen</em> Bewerbungen richtig eingeordnet</div><div class="rz" id="rAcc"></div><div class="s" id="sAcc">„Alle ablehnen“ käme auf 64%</div></div>
+    <div class="met"><div class="v" id="mPrec">0</div><div class="k">Precision</div><div class="d">Von den <em>Empfohlenen</em> historisch eingestellt</div><div class="rz" id="rPrec"></div><div class="s">Sicht der Personalabteilung</div></div>
+    <div class="met"><div class="v" id="mRec">0</div><div class="k">Recall</div><div class="d">Von den <em>Geeigneten</em> gefunden</div><div class="rz" id="rRec"></div><div class="s">Sicht der Fachbereiche</div></div>
    </div>
    <div class="kosten">
     <div class="kosten-t">Die Rechnung der Geschäftsführung · je Stelle</div>
@@ -675,7 +680,7 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
   <p style="margin-top:.4rem;">Eine Grenze noch: Der F1-Score kennt die <strong>richtig abgelehnten Fälle (TN) nicht</strong> — er blickt nur auf das, was empfohlen wurde, und auf das, was übersehen wurde. Zwei F1-Scores aus <em>verschiedenen</em> Datenbeständen mit unterschiedlichem Anteil geeigneter Bewerbungen sind deshalb nicht vergleichbar. Innerhalb eines Bestands sind sie es.</p>
   <p style="margin-top:.5rem;">Fachbegriffe zur Confusion Matrix:</p>
   <dl>
-   <div class="fn-item"><dt>Accuracy (Genauigkeit) —</dt> <dd>Anteil aller korrekt beurteilten Bewerbungen (richtig empfohlen + richtig abgelehnt) an allen Bewerbungen. Wird hier nicht separat angezeigt — warum sie allein trügt, zeigt das Beispiel im Reiter <a href="#reiter-ausgang">Ausgangssituation</a>.</dd></div>
+   <div class="fn-item"><dt>Accuracy (Genauigkeit) —</dt> <dd>Anteil aller korrekt beurteilten Bewerbungen (richtig empfohlen + richtig abgelehnt) an allen Bewerbungen. Warum sie allein trügt, zeigt das Beispiel im Reiter <a href="#reiter-ausgang">Ausgangssituation</a>.</dd></div>
    <div class="fn-item"><dt>Precision (Präzision) —</dt> <dd>Anteil der tatsächlich Geeigneten unter allen vom Modell Empfohlenen. Hoch = wenige Fehlalarme.</dd></div>
    <div class="fn-item"><dt>Recall (Sensitivität) —</dt> <dd>Anteil der tatsächlich Geeigneten, die das Modell auch findet statt sie zu übersehen. Hoch = wenige verpasste Talente.</dd></div>
    <div class="fn-item"><dt>F1 —</dt> <dd>Fasst Precision und Recall in einer Zahl zusammen, beide gleich gewichtet — als harmonisches Mittel, das sich am schlechteren der beiden Werte orientiert. Dient dem Vergleich von Modellen und Einstellungen auf einer Skala.</dd></div>
@@ -789,7 +794,15 @@ function renderMetrics(){
  $('thrValBias').textContent = s.t.toFixed(2);
  $('tp').textContent=s.tp; $('fp').textContent=s.fp; $('fn').textContent=s.fn; $('tn').textContent=s.tn;
  $('mPrec').textContent=pct(s.precision); $('mRec').textContent=pct(s.recall);
+ const nAlle=s.tp+s.fp+s.fn+s.tn, feld=(k,v)=>'<span class="z-'+k+'">'+v.toLocaleString('de-DE')+'</span>';
+ $('mAcc').textContent=pct((s.tp+s.tn)/nAlle);
+ $('rAcc').innerHTML='('+feld('tp',s.tp)+' + '+feld('tn',s.tn)+') ÷ '+nAlle.toLocaleString('de-DE');
+ $('rPrec').innerHTML=feld('tp',s.tp)+' ÷ ('+feld('tp',s.tp)+' + '+feld('fp',s.fp)+')';
+ $('rRec').innerHTML=feld('tp',s.tp)+' ÷ ('+feld('tp',s.tp)+' + '+feld('fn',s.fn)+')';
+ $('sAcc').textContent='„Alle ablehnen“ käme auf '+pct((s.fp+s.tn)/nAlle);
  const f=fbeta(s.precision,s.recall,beta);
+ const d3=x=>x.toLocaleString('de-DE',{minimumFractionDigits:3,maximumFractionDigits:3}), P=d3(s.precision), R=d3(s.recall);
+ $('rF').textContent = beta===1 ? '2 × '+P+' × '+R+' ÷ ('+P+' + '+R+')' : '5 × '+P+' × '+R+' ÷ (4 × '+P+' + '+R+')';
  $('mF').textContent=pct(f); $('mFk').textContent='F'+beta; $('mFd').textContent = beta===1?'Eine Zahl, die beide Aspekte berücksichtigt':'Eine Zahl, Recall zählt doppelt'; $('mFs').textContent = beta===1?'Sicht der Geschäftsführung':'Fachbereiche zählen doppelt';
  // Kosten je Stelle
  const inv=s.tp+s.fp;
