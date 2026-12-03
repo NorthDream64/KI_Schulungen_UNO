@@ -168,6 +168,18 @@ svg{width:100%;height:auto;display:block;}
 .dk-z div{flex:1;background:var(--phase);border-radius:6px;padding:.4rem .5rem;text-align:center;font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);}
 .dk-z span{display:block;font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:700;color:var(--ink);letter-spacing:0;text-transform:none;line-height:1.2;}
 .dk p{margin:0;font-size:12.3px;line-height:1.5;color:#4a4a42;}
+.dk-n{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;line-height:1.2;color:var(--ink);}
+.wo-wrap{overflow-x:auto;}
+.wo-tab{width:100%;border-collapse:collapse;font-size:12.5px;margin:.3rem 0 .5rem;background:var(--card);border:1px solid var(--rule);}
+.wo-tab th,.wo-tab td{padding:.45rem .6rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top;}
+.wo-tab th:first-child,.wo-tab td:first-child{text-align:left;}
+.wo-tab th{font-family:'DM Mono',monospace;font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;}
+.wo-tab th.th-grob{color:var(--blue);}.wo-tab th.th-gut{color:var(--green);}.wo-tab th.th-fein{color:var(--red);}
+.wo-tab tr:last-child td{border-bottom:none;}
+.wo-tab td b{font-size:13.5px;}
+.wo-tab .abw{display:block;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);}
+.wo-les{margin:.2rem 0 1rem 1.2rem;font-size:12.8px;line-height:1.55;}
+.wo-les li{margin-bottom:.25rem;}
 .legend{display:flex;gap:1.2rem;font-size:11.5px;color:var(--muted);margin-top:.4rem;font-family:'DM Mono',monospace;}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;}
 .toggle{display:inline-flex;border:1px solid var(--rule);border-radius:100px;overflow:hidden;font-family:'DM Mono',monospace;font-size:11px;}
@@ -540,32 +552,48 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
   </div>
  </details>
 
- <p style="margin-top:1rem;"><b>Der Mechanismus hinter Auffälligkeit ②: drei Modelle, je zwei Zahlen.</b> Jedes Modell wurde mit den Trainingsjahren 1–4 gebaut und danach an Jahr 5 geprüft, das es nicht kannte. Die Zahlen geben an, um wie viel Prozent die Prognose im Schnitt vom tatsächlichen Wochenumsatz abweicht.<a href="#fn-gen-1" class="fnref">¹</a></p>
+ <p style="margin-top:1rem;"><b>Zu grob oder zu fein: drei Wege zur selben Prognose.</b> Alle drei beantworten dieselbe Frage: <b>Welchen Umsatz macht Tankstelle A in der kommenden Woche?</b> Jedes Modell wurde mit den Jahren 1–4 gebaut und danach an Jahr 5 geprüft, das es nicht kannte. Die Prozentzahlen geben an, wie weit die Prognose im Schnitt vom tatsächlichen Wochenumsatz abweicht.<a href="#fn-gen-1" class="fnref">¹</a></p>
  <p class="note" style="margin-top:0;margin-bottom:.9rem;"><strong>Deshalb braucht man immer zwei Zahlen.</strong> An einem einzelnen Wert lassen sich die beiden Fehler nicht unterscheiden — erst der Vergleich von Trainingsjahren und neuem Jahr verrät, in welche Richtung das Modell danebenliegt.</p>
 
  <div class="drei">
   <div class="dk dk-grob">
-   <div class="dk-f">Frage: Umsatz von Tankstelle A in der kommenden Woche</div>
-   <div class="dk-m">Das Modell kennt nur den <b>durchschnittlichen Wochenumsatz</b> der Vorjahre.</div>
+   <div class="dk-n">Die Faustregel</div>
+   <div class="dk-m">Nennt <b>jede Woche denselben Wert</b>: den durchschnittlichen Wochenumsatz der Vorjahre.</div>
    <div class="dk-z"><div><span>19&nbsp;%</span>Trainingsjahre</div><div><span>20&nbsp;%</span>neues Jahr</div></div>
    <div><span class="verdict v-under">Zu grob – Underfitting</span></div>
-   <p>Beide Zahlen sind schlecht. Das Modell sagt jede Woche dasselbe voraus und weiß nichts von Ferien, Feiertagen oder Baustellen.</p>
+   <p><b>Zu wenig gelernt:</b> Das Modell übersieht das Muster. Es weiß nichts von Ferien, Feiertagen oder Baustellen. Beide Zahlen sind schlecht.</p>
   </div>
   <div class="dk dk-gut">
-   <div class="dk-f">Frage: Umsatz von Tankstelle A in der kommenden Woche</div>
-   <div class="dk-m">Das Modell kennt zusätzlich <b>Kalender und Ereignisse</b>: Monat, Ferien je Land, Feier- und Brückentage, Baustellen.</div>
+   <div class="dk-n">Die Erfahrung</div>
+   <div class="dk-m">Kennt <b>Kalender und Ereignisse</b>: Monat, Ferien je Land, Feier- und Brückentage, Baustellen.</div>
    <div class="dk-z"><div><span>6&nbsp;%</span>Trainingsjahre</div><div><span>6&nbsp;%</span>neues Jahr</div></div>
    <div><span class="verdict v-good">Passt</span></div>
-   <p>Beide Zahlen sind gut und liegen nah beieinander. Das Modell bildet das wiederkehrende Muster ab und überträgt es auf das neue Jahr.</p>
+   <p><b>Das Muster gelernt:</b> Das Modell überträgt es auf das neue Jahr. Beide Zahlen sind gut und liegen nah beieinander.</p>
   </div>
   <div class="dk dk-fein">
-   <div class="dk-f">Frage: Umsatz von Tankstelle A in der Woche 04.–11. Oktober 2026 mit kohlensäurehaltigen Getränken der Preisspanne 1,99&nbsp;€ bis 2,59&nbsp;€</div>
-   <div class="dk-m">Für diese feine Frage soll das Modell so fein unterscheiden, dass es sich <b>jede einzelne Woche dieser Preisspanne</b> merkt.</div>
-   <div class="dk-z"><div><span>0&nbsp;%</span>Trainingsjahre</div><div><span>39&nbsp;%</span>neues Jahr</div></div>
+   <div class="dk-n">Das Notizbuch</div>
+   <div class="dk-m">Merkt sich <b>jede einzelne Woche</b> der Vorjahre und übernimmt für eine neue Woche den Umsatz der ähnlichsten.</div>
+   <div class="dk-z"><div><span>0&nbsp;%</span>Trainingsjahre</div><div><span>10&nbsp;%</span>neues Jahr</div></div>
    <div><span class="verdict v-over">Zu fein – Overfitting</span></div>
-   <p>Ein <em>passendes</em> Modell kommt bei dieser feinen Frage auf rund <b>26&nbsp;%</b> — die Frage ist also feiner, als die Daten sie tragen. Das Auswendiglernen verschlechtert sie weiter auf 39&nbsp;%. In den Trainingsjahren perfekt, im neuen Jahr weit daneben: Das Modell hat die Vorjahre <b>auswendig gelernt — samt ihrer Zufälle</b>. Ein Beispiel aus dem Datensatz: In der Neujahrswoche von Jahr 1 lief in dieser Preisspanne eine Aktion; der Umsatz lag mit 16.400&nbsp;€ fast doppelt so hoch wie sonst. Für die Neujahrswoche im neuen Jahr sagte das Modell deshalb wieder 16.400&nbsp;€ voraus. Verkauft wurden 8.700&nbsp;€ — ohne Aktion. Das passende Modell hatte 9.000&nbsp;€ vorhergesagt. Bei einer einzelnen Preisspanne stecken viele solcher Zufälle in den Zahlen (Aktionen, Lieferengpässe, Ausweichen auf die Nachbar-Preisspanne): Die Frage ist feiner, als die Daten tragen.</p>
+   <p><b>Zu viel gelernt:</b> Das Modell hält Zufall für ein Muster. Im Rückblick ist es perfekt, im neuen Jahr schlechter als die Erfahrung.</p>
   </div>
  </div>
+
+ <p style="margin-top:.2rem;"><b>Zwei Wochen aus dem neuen Jahr — was die drei vorhergesagt haben:</b></p>
+ <div class="wo-wrap">
+ <table class="wo-tab">
+  <thead><tr><th>Woche</th><th>Tatsächlich</th><th class="th-grob">Faustregel</th><th class="th-gut">Erfahrung</th><th class="th-fein">Notizbuch</th></tr></thead>
+  <tbody>
+   <tr><td>Gewöhnliche Woche im Februar</td><td><b>66.700&nbsp;€</b></td><td><b>88.700&nbsp;€</b><span class="abw">+33&nbsp;%</span></td><td><b>67.700&nbsp;€</b><span class="abw">+1&nbsp;%</span></td><td><b>77.600&nbsp;€</b><span class="abw">+16&nbsp;%</span></td></tr>
+   <tr><td>Ferienwoche um Ostern</td><td><b>123.900&nbsp;€</b></td><td><b>88.700&nbsp;€</b><span class="abw">−28&nbsp;%</span></td><td><b>122.400&nbsp;€</b><span class="abw">−1&nbsp;%</span></td><td><b>143.800&nbsp;€</b><span class="abw">+16&nbsp;%</span></td></tr>
+  </tbody>
+ </table>
+ </div>
+ <ul class="wo-les">
+  <li><b>Faustregel:</b> beide Male 88.700&nbsp;€ — in der ruhigen Woche ein Drittel zu viel, in der Ferienwoche gut ein Viertel zu wenig.</li>
+  <li><b>Erfahrung:</b> in beiden Wochen nah am tatsächlichen Umsatz.</li>
+  <li><b>Notizbuch:</b> in beiden Wochen rund 16&nbsp;% zu hoch. Es hat nachgeschlagen, was in der ähnlichsten Woche der Vorjahre verkauft wurde — und die lief damals zufällig besonders gut.</li>
+ </ul>
 
  </div>
 
@@ -658,7 +686,7 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
  <details class="klapp" id="fn-gen">
   <summary>Zum Reiter Generalisierung — Vereinfachung</summary>
   <div class="kl-body">
-  <p id="fn-gen-1">¹ Vereinfachung: synthetische Wochenumsätze von acht Tankstellen in vier Warengruppen mit je drei Preisspannen über sechs Jahre (Datei <code>tankstelle_umsatz.csv</code>, erzeugt mit <code>03_umsatz_dataset.py</code>). Das zu grobe und das passende Modell sind lineare Regressionen auf dem Logarithmus des Wochenumsatzes. Das zu feine Modell speichert jede Trainingswoche mit ihren Merkmalen und übernimmt für eine neue Woche den Umsatz der ähnlichsten (sogenannter nächster Nachbar); in den Trainingsjahren liegt es deshalb bei 0&nbsp;%. „Abweichung“ ist die Summe der absoluten Abweichungen zwischen Prognose und Ist, geteilt durch den gesamten Ist-Umsatz (englisch: weighted absolute percentage error, WAPE). In der Praxis sagt man sehr feine Ebenen oft gar nicht direkt voraus, sondern verteilt die Prognose einer gröberen Ebene nach historischen Anteilen („top-down“). Das ist einfach und bei kleinen Stückzahlen brauchbar, verliert aber die Eigenheiten der einzelnen Reihe (<a href="https://otexts.com/fpp3/single-level.html" target="_blank" rel="noopener">Hyndman &amp; Athanasopoulos: Forecasting — Principles and Practice, 3. Aufl., Kap. 11.2</a>). In diesem Datensatz kommt top-down für die Preisspanne im Testjahr 6 auf 24,0&nbsp;% Abweichung, ein eigenes passendes Modell auf 25,4&nbsp;%.</p>
+  <p id="fn-gen-1">¹ Vereinfachung: synthetische Wochenumsätze von acht Tankstellen in vier Warengruppen mit je drei Preisspannen über sechs Jahre (Datei <code>tankstelle_umsatz.csv</code>, erzeugt mit <code>03_umsatz_dataset.py</code>). Alle drei Karten beantworten dieselbe Frage (Wochenumsatz von Tankstelle A); gebaut sind die Modelle mit den Jahren 1–4, „neues Jahr“ ist Jahr 5. „Faustregel“ und „Erfahrung“ sind lineare Regressionen auf dem Logarithmus des Wochenumsatzes. Das „Notizbuch“ speichert jede Trainingswoche mit ihren Merkmalen und übernimmt für eine neue Woche den Umsatz der ähnlichsten (sogenannter nächster Nachbar); in den Trainingsjahren liegt es deshalb bei 0&nbsp;%. Die beiden Wochen der Tabelle sind die Kalenderwochen 7 und 13 von Jahr 5, Beträge auf 100&nbsp;€ gerundet (<code>umsatz_kennzahlen.json</code>). „Abweichung“ ist die Summe der absoluten Abweichungen zwischen Prognose und Ist, geteilt durch den gesamten Ist-Umsatz (englisch: weighted absolute percentage error, WAPE). Zu Auffälligkeit ②: In der Praxis sagt man sehr feine Ebenen oft gar nicht direkt voraus, sondern verteilt die Prognose einer gröberen Ebene nach historischen Anteilen („top-down“). Das ist einfach und bei kleinen Stückzahlen brauchbar, verliert aber die Eigenheiten der einzelnen Reihe (<a href="https://otexts.com/fpp3/single-level.html" target="_blank" rel="noopener">Hyndman &amp; Athanasopoulos: Forecasting — Principles and Practice, 3. Aufl., Kap. 11.2</a>). In diesem Datensatz kommt top-down für eine einzelne Preisspanne (kohlensäurehaltige Getränke zu 1,99–2,59&nbsp;€ an Tankstelle A) im Testjahr 6 auf 24,0&nbsp;% Abweichung, ein eigenes passendes Modell auf 25,4&nbsp;%.</p>
  
   
  </div>

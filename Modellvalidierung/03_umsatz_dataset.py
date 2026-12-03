@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Lab Modellvalidierung & Bias — Datensatz für den Reiter „Generalisierung"
-Kurs: KI-Manager:in (KIM) · Fassung 4 (08.10.2026)
+Kurs: KI-Manager:in (KIM) · Fassung 4 (08.10.2026) · ergänzt 03.12.2026 (Beispielwochen)
 
 Domäne: Shop-Umsätze einer luxemburgischen Tankstellenkette (24/7-Betrieb). Alle Zahlen sind
 synthetisch.
@@ -34,7 +34,9 @@ Fünf Modellstufen:
   S5 + jede einzelne Woche: speichert jede Trainingswoche und übernimmt für eine neue Woche den
   Umsatz der ähnlichsten (nächster Nachbar) — in den Trainingsjahren daher 0 % Abweichung.
 Abweichung = gewichtete mittlere absolute Abweichung (WAPE): Summe |Prognose − Ist| / Summe Ist.
-Im Lab gezeigt (drei Karten): F1 mit S1 (zu grob) und S3 (passt), F3 mit S5 (zu fein).
+Im Lab gezeigt (drei Karten, seit 03.12.2026 alle zur selben Frage F1): S1 (zu grob, „Faustregel“),
+S3 (passt, „Erfahrung“) und S5 (zu fein, „Notizbuch“); dazu zwei Beispielwochen aus Jahr 5
+(KW 7 und KW 13) mit Ist und den drei Prognosen.
 Zum Vergleich wird für F3 auch die Top-down-Variante berechnet (F2 vorhersagen und mit dem
 historischen Anteil der Preisgruppe verteilen).
 
@@ -230,8 +232,18 @@ for jahr in JAHRE:
     la.append(float(dj[dj.kw == LETZTE_AUG_KW].y.iloc[0] / dj.y.mean() - 1))
 letzte_aug = {"plus_je_jahr": [round(x, 3) for x in la], "min": round(min(la), 3), "mittel": round(float(np.mean(la)), 3)}
 
+# Beispielwochen für die Tabelle im Lab: F1 (Tankstelle A), Jahr 5 — Ist und Prognose der Stufen 1, 3, 5
+BEISPIEL_KW = [7, 13]
+trb, vab = d2[d2.jahr <= 4], d2[d2.jahr == 5]
+pb = {st: prog(vab, fit(trb, st), st) for st in (1, 3, 5)}
+beispiel = []
+for kw in BEISPIEL_KW:
+    i = int(np.where(vab.kw.values == kw)[0][0])
+    beispiel.append(dict(kw=kw, ist=round(float(vab.y.values[i]), 0), s1=round(float(pb[1][i]), 0),
+                         s3=round(float(pb[3][i]), 0), s5=round(float(pb[5][i]), 0)))
+
 out = {"fragen": erg, "stufen": STUFEN, "topdown_f3_test": td, "anteil_preisgruppe": round(float(anteil), 3),
-       "ebenen_f1_s2": ebenen, "letzte_aug_f1": letzte_aug, "zeilen": len(df)}
+       "ebenen_f1_s2": ebenen, "letzte_aug_f1": letzte_aug, "beispielwochen_f1_jahr5": beispiel, "zeilen": len(df)}
 with open("umsatz_kennzahlen.json", "w", encoding="utf-8") as fh:
     json.dump(out, fh, indent=1, ensure_ascii=False)
 
@@ -241,3 +253,4 @@ for f, e in erg.items():
 print("Top-down F3 (Test):", td, "· Anteil Preisgruppe:", out["anteil_preisgruppe"])
 print("Auffälligkeit 1 (F1, Stufe 2, Testjahr):", ebenen)
 print("Letzte Augustwoche (F1):", letzte_aug)
+print("Beispielwochen (F1, Jahr 5):", beispiel)
