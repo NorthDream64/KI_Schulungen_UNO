@@ -552,7 +552,7 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
   </div>
  </details>
 
- <p style="margin-top:1rem;"><b>Zu grob oder zu fein: drei Wege zur selben Prognose.</b> Alle drei beantworten dieselbe Frage: <b>Welchen Umsatz macht Tankstelle A in der kommenden Woche?</b> Jedes Modell wurde mit den Jahren 1–4 gebaut und danach an Jahr 5 geprüft, das es nicht kannte. Die Prozentzahlen geben an, wie weit die Prognose im Schnitt vom tatsächlichen Wochenumsatz abweicht.<a href="#fn-gen-1" class="fnref">¹</a></p>
+ <p style="margin-top:1rem;"><b>Zu grob oder zu fein: drei Wege zur selben Prognose.</b> Alle drei beantworten dieselbe Frage aus dem Einkauf: <b>„Für wie viel Umsatz muss ich in der kommenden Woche Ware für Tankstelle A bestellen?“</b> Jedes Modell wurde mit den Jahren 1–4 gebaut und danach an Jahr 5 geprüft, das es nicht kannte. Die Prozentzahlen geben an, wie weit die Prognose im Schnitt vom tatsächlichen Wochenumsatz abweicht.<a href="#fn-gen-1" class="fnref">¹</a></p>
  <p class="note" style="margin-top:0;margin-bottom:.9rem;"><strong>Deshalb braucht man immer zwei Zahlen.</strong> An einem einzelnen Wert lassen sich die beiden Fehler nicht unterscheiden — erst der Vergleich von Trainingsjahren und neuem Jahr verrät, in welche Richtung das Modell danebenliegt.</p>
 
  <div class="drei">
@@ -561,7 +561,7 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
    <div class="dk-m">Nennt <b>jede Woche denselben Wert</b>: den durchschnittlichen Wochenumsatz der Vorjahre.</div>
    <div class="dk-z"><div><span>19&nbsp;%</span>Trainingsjahre</div><div><span>20&nbsp;%</span>neues Jahr</div></div>
    <div><span class="verdict v-under">Zu grob – Underfitting</span></div>
-   <p><b>Zu wenig gelernt:</b> Das Modell übersieht das Muster. Es weiß nichts von Ferien, Feiertagen oder Baustellen. Beide Zahlen sind schlecht.</p>
+   <p><b>Zu wenig gelernt:</b> Das Modell übersieht das Muster. Eine Ferienwoche behandelt es wie jede andere Woche. Beide Zahlen sind schlecht.</p>
   </div>
   <div class="dk dk-gut">
    <div class="dk-n">Die Erfahrung</div>
@@ -572,17 +572,17 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
   </div>
   <div class="dk dk-fein">
    <div class="dk-n">Das Notizbuch</div>
-   <div class="dk-m">Merkt sich <b>jede einzelne Woche</b> der Vorjahre und übernimmt für eine neue Woche den Umsatz der ähnlichsten.</div>
+   <div class="dk-m">Merkt sich <b>jede einzelne Woche</b> der Vorjahre, sucht die ähnlichste heraus und übernimmt deren Umsatz.</div>
    <div class="dk-z"><div><span>0&nbsp;%</span>Trainingsjahre</div><div><span>10&nbsp;%</span>neues Jahr</div></div>
    <div><span class="verdict v-over">Zu fein – Overfitting</span></div>
-   <p><b>Zu viel gelernt:</b> Das Modell hält Zufall für ein Muster. Im Rückblick ist es perfekt, im neuen Jahr schlechter als die Erfahrung.</p>
+   <p><b>Zu viel gelernt:</b> Das Modell hält den Zufall einer einzelnen Woche für ein Muster. Im Rückblick ist es perfekt, im neuen Jahr schlechter als die Erfahrung.</p>
   </div>
  </div>
 
- <p style="margin-top:.2rem;"><b>Zwei Wochen aus dem neuen Jahr — was die drei vorhergesagt haben:</b></p>
+ <p style="margin-top:.2rem;"><b>Zwei Wochen aus dem neuen Jahr — wofür der Einkauf bestellt hätte:</b></p>
  <div class="wo-wrap">
  <table class="wo-tab">
-  <thead><tr><th>Woche</th><th>Tatsächlich</th><th class="th-grob">Faustregel</th><th class="th-gut">Erfahrung</th><th class="th-fein">Notizbuch</th></tr></thead>
+  <thead><tr><th>Woche</th><th>Tatsächlich verkauft</th><th class="th-grob">Faustregel</th><th class="th-gut">Erfahrung</th><th class="th-fein">Notizbuch</th></tr></thead>
   <tbody>
    <tr><td>Gewöhnliche Woche im Februar</td><td><b>66.700&nbsp;€</b></td><td><b>88.700&nbsp;€</b><span class="abw">+33&nbsp;%</span></td><td><b>67.700&nbsp;€</b><span class="abw">+1&nbsp;%</span></td><td><b>77.600&nbsp;€</b><span class="abw">+16&nbsp;%</span></td></tr>
    <tr><td>Ferienwoche um Ostern</td><td><b>123.900&nbsp;€</b></td><td><b>88.700&nbsp;€</b><span class="abw">−28&nbsp;%</span></td><td><b>122.400&nbsp;€</b><span class="abw">−1&nbsp;%</span></td><td><b>143.800&nbsp;€</b><span class="abw">+16&nbsp;%</span></td></tr>
@@ -590,9 +590,9 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
  </table>
  </div>
  <ul class="wo-les">
-  <li><b>Faustregel:</b> beide Male 88.700&nbsp;€ — in der ruhigen Woche ein Drittel zu viel, in der Ferienwoche gut ein Viertel zu wenig.</li>
-  <li><b>Erfahrung:</b> in beiden Wochen nah am tatsächlichen Umsatz.</li>
-  <li><b>Notizbuch:</b> in beiden Wochen rund 16&nbsp;% zu hoch. Es hat nachgeschlagen, was in der ähnlichsten Woche der Vorjahre verkauft wurde — und die lief damals zufällig besonders gut.</li>
+  <li><b>Faustregel:</b> beide Male 88.700&nbsp;€ — in der ruhigen Woche ein Drittel zu viel (Ware bleibt liegen), in der Ferienwoche gut ein Viertel zu wenig (leere Regale).</li>
+  <li><b>Erfahrung:</b> in beiden Wochen fast genau so viel, wie verkauft wurde.</li>
+  <li><b>Notizbuch:</b> in beiden Wochen rund 16&nbsp;% zu viel. Es hat nachgeschlagen, was in der ähnlichsten Woche der Vorjahre verkauft wurde — und die lief damals zufällig besonders gut.</li>
  </ul>
 
  </div>
