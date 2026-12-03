@@ -390,7 +390,8 @@ table.gloss td:first-child{font-weight:600;white-space:nowrap;width:150px;}
      <tr class="unter"><td>Übersehene geeignete Bewerbende (FN)</td><td id="kFN">–</td></tr>
      <tr><td>Kosten der übersehenen Geeigneten (×&nbsp;250&nbsp;€)</td><td id="kFNc">–</td></tr>
      <tr class="summe"><td>Summe je Stelle</td><td id="kSum">–</td></tr>
-     <tr class="unter"><td>Zum Vergleich: niemanden einladen</td><td id="kNull">–</td></tr>
+     <tr class="unter"><td style="border-bottom:none;padding-bottom:.1rem;">Zum Vergleich: niemanden einladen</td><td id="kNull" style="border-bottom:none;padding-bottom:.1rem;">–</td></tr>
+     <tr class="unter"><td colspan="2" id="kNullRech" style="text-align:left;font-weight:400;font-size:11.5px;padding-top:0;line-height:1.45;">–</td></tr>
      <tr class="unter"><td>Zum Vergleich: von Hand mit K.-o.-Fragen vorsortiert</td><td>offen</td></tr>
      <tr class="unter"><td>Zum Vergleich: alles von Hand</td><td>66.000 €</td></tr>
     </table>
@@ -775,6 +776,8 @@ function renderMetrics(){
  // Probe aufs Exempel: niemanden einladen. TP+FN ist die Zahl der tatsächlich Geeigneten
  // und über alle Schwellen konstant, deshalb ist diese Zeile eine feste Zahl.
  $('kNull').textContent=eur(nB*0.25+(s.tp+s.fn)*250);
+ const gEig=(s.tp+s.fn).toLocaleString('de-DE');
+ $('kNullRech').textContent=nB.toLocaleString('de-DE')+' × 0,25 € + '+gEig+' × 250 €. Der Multiplikator sind alle '+gEig+' geeigneten Personen — nicht die, die der Regler gerade übersieht. Mit dem Regler lässt sich dieser Fall nicht einstellen: Selbst am Maximum empfiehlt das Modell noch Personen, sodass nie alle Geeigneten übersehen werden.';
  // bias
  $('selM').style.width=pct(s.sel_m); $('selW').style.width=pct(s.sel_w);
  $('selMv').textContent=pct(s.sel_m); $('selWv').textContent=pct(s.sel_w);
