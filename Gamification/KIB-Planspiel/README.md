@@ -12,12 +12,18 @@ Im Mittelpunkt steht die Frage, was eine KI-Beauftragte oder ein KI-Beauftragter
 - Das Spiel läuft vollständig offline: keine Anmeldung, keine Übertragung an einen Server. Der Spielstand bleibt nur im eigenen Browser gespeichert; ein unterbrochenes Spiel lässt sich fortsetzen.
 - Zwei Ausgangslagen: **A „KI auf der grünen Wiese“** und **B „Initiale KI-Governance“**. Auf der grünen Wiese musst Du vieles neu aufsetzen; bei initialer KI-Governance liegt manches schon vor – das Inventar geht schneller, dafür kostet es mehr Zeit, die vorhandenen Regeln zu verstehen.
 
+## Animierte Fassung (Prototyp)
+
+- [KIB-Planspiel_100-Tage_animiert.html](KIB-Planspiel_100-Tage_animiert.html) zeigt den Anfang des Spiels mit Grafik und Animation: Ankunft in Hamburg, die Menschen bei NoHa, der Posteingang am ersten Tag, das Mandatsgespräch mit der Geschäftsführung, Tag 1–25 als Zeitleiste und die Zwischenbilanz.
+- Prototyp: Ab Tag 26 geht es nur im Spiel oben weiter.
+- Auch diese Datei läuft offline. Die Schriften sind eingebettet; die Seite lädt nichts aus dem Netz.
+
 ## Ablauf
 
 1. **Mandat:** Gespräch mit der Geschäftsführung über Deine Rolle.
 2. **Posteingang am ersten Tag:** zehn E-Mails nach Wichtigkeit und Dringlichkeit in die Eisenhower-Matrix sortieren – sofort erledigen, einplanen, delegieren oder weglegen.
 3. **Deine 100-Tage-Roadmap:** Für die vier Kernaufgaben – Inventarisierung, Risikobewertung, Governance/Compliance, KI-Kompetenz – legst Du fest, in welchem Zeitraum Du den Status quo ermittelst, Lücken identifizierst, Maßnahmen planst und umsetzt.
-4. **Drei Phasen auf Deinem 100-Tage-Plan:** Tag 1–25, Tag 26–75 und Tag 76–100. Der Plan ist Deine Spielfläche: In der laufenden Phase liegen Aktivitäten und Anfragen auf einem Board mit „Offen“, „In Arbeit“ und „Erledigt“. Was Du umsetzen willst, ziehst Du nach „In Arbeit“ – wie geplant oder schlank –, das bucht die Tage. Was Du in einen späteren Zeitraum ziehst, verschiebst Du – innerhalb der 100 Tage; hinter Tag 100 rückt nur, was am Ende noch offen ist. Der Plan rechnet mit: gebucht, offen im Plan, frei.
+4. **Drei Phasen auf Deinem 100-Tage-Plan:** Tag 1–25, Tag 26–75 und Tag 76–100. Der Plan ist Deine Spielfläche: In der laufenden Phase liegen Aktivitäten und Anfragen auf einem Board mit „Offen“, „In Arbeit“ und „Erledigt“. Was Du umsetzen willst, ziehst Du nach „In Arbeit“ – wie geplant oder schlank –, das bucht die Tage. Was Du in einen späteren Zeitraum ziehst, verschiebst Du – innerhalb der 100 Tage; hinter Tag 100 rückt nur, was am Ende noch offen ist. Der Plan rechnet mit: wie viele Arbeitstage die Phase hat, wie viele verbraucht und wie viele noch verfügbar sind – und wie viele Dein Plan hier noch vorsieht.
 5. **Neue Anfragen** gehen ein, sobald Du etwas entschieden hast – rot markiert als „Neue Nachricht“ in „Offen“, nie mehr als drei offene auf einmal. Du öffnest sie mit einem Klick oder ziehst sie nach „In Arbeit“. Gründlich, pragmatisch oder gar nicht bearbeiten: Die Zeit reicht nicht für alles.
 6. **Vorfälle:** kommen ungefragt – in Tag 1–25 und in Tag 76–100 – und lassen sich nicht verschieben. Was sie an Zeit kosten, fehlt an anderer Stelle.
 7. **Zwischenbilanz** nach Tag 25 und Tag 75: Rückmeldungen der Stakeholder und die Einordnung jeder Entscheidung mit Erklärung und Rechtsgrundlage.
