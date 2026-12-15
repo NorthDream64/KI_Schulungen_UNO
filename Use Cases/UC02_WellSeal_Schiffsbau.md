@@ -22,6 +22,17 @@ Hersteller von Wellenkomponenten und Abdichtungssystemen für die maritime Indus
 
 ---
 
+## Marktlage
+
+Die Welthandelsflotte altert: 42 % der Handelsschiffe sind älter als 20 Jahre (UNCTAD, Review of Maritime Transport 2026). Maschinenschäden waren 2025 die häufigste Ursache gemeldeter Schiffsvorfälle, mit 1.505 von 2.818 Fällen, also gut der Hälfte (Allianz Commercial, Safety and Shipping Review 2026).
+
+Für WellSeal heißt das: Die Reeder halten ihre Schiffe länger im Dienst und haben zugleich wenig Spielraum im Wartungsbudget. Mehrere Großkunden fragen deshalb nach **zustandsabhängiger Wartung** — gewartet wird, wenn die Messwerte es anzeigen, nicht weil ein festes Intervall abgelaufen ist. Das ist Chance und Risiko zugleich, denn WellSeal verdient bisher an der Wartung im festen Rhythmus.
+
+**Quellen:** [UNCTAD — Pressemitteilung zum Review of Maritime Transport 2026](https://unctad.org/press-material/global-maritime-trade-set-stall-2026-amid-shipping-disruptions-and-trade-uncertainty) · [Allianz Commercial — Pressemitteilung zum Safety and Shipping Review 2026](https://commercial.allianz.com/news-and-insights/news/safety-shipping-review-2026.html)  
+**Anregung** für diesen Abschnitt und für die Stufen bei Initiative 3: [SKF Marine — Kampagnenseite „Growing old can be great“ (2026)](https://marine.promo.skf.com/acton/media/39539/getting-old-can-be-great-uk-campaign). Die beiden Zahlen sind echt; WellSeal und seine Kunden sind erfunden.
+
+---
+
 ## Personen
 
 ### Heinrich („Henry“) Mäurer jun. — Geschäftsführer
@@ -73,7 +84,9 @@ Die Angabe „Risikostufe“ ist jeweils eine vorläufige Einschätzung des Juni
 **Idee:** KI-System analysiert Betriebsdaten von Dichtungssystemen und prognostiziert Wartungsbedarf.  
 **Technologie:** Sensordaten, SAP-Integration, ML-Modell  
 **Risikostufe:** Hoch — vertraglich gefordert, gesetzlich fraglich  
-**Spannungsfeld:** SAP-Datenexport. Ist das überhaupt Hochrisiko? Die Maschinenverordnung (EU) 2023/1230 gilt nicht für Maschinen an Bord von Seeschiffen (Art. 2 Abs. 2 Buchst. k) und steht seit der Digital-Omnibus-Verordnung zur KI in Anhang I Abschnitt B; Großkunden verlangen trotzdem die Anforderungen an Hochrisiko-KI (vertragliche statt gesetzlicher Pflicht). CISO-Widerstand wegen externer Datenübertragung.
+**Spannungsfeld:** SAP-Datenexport. Ist das überhaupt Hochrisiko? Die Maschinenverordnung (EU) 2023/1230 gilt nicht für Maschinen an Bord von Seeschiffen (Art. 2 Abs. 2 Buchst. k) und steht seit der Digital-Omnibus-Verordnung zur KI in Anhang I Abschnitt B; Großkunden verlangen trotzdem die Anforderungen an Hochrisiko-KI (vertragliche statt gesetzlicher Pflicht). CISO-Widerstand wegen externer Datenübertragung.  
+**Geschäftlicher Zielkonflikt:** Zustandsabhängige Wartung kann das bisherige Servicegeschäft schmälern (weniger Einsätze im festen Rhythmus, Aufarbeiten statt Austauschen) und zugleich ein neues eröffnen (Überwachung als laufende Leistung). Alfons Brockmann sieht sein Servicegeschäft bedroht; Roxanne Aubieu soll beziffern, was unter dem Strich bleibt.  
+**Einstieg in Stufen:** ① einmaliger Zustands-Check vor einer Dockung · ② regelmäßige Messungen · ③ Dauerüberwachung mit Ferndiagnose. Erst ab Stufe ③ fließen laufend Betriebsdaten vom Schiff zu WellSeal. Zu klären ist, ab welcher Stufe überhaupt ein KI-System vorliegt.
 
 ### Initiative 4 — Onboarding-Bot
 **Idee:** Mehrsprachiger interner Chatbot für neue Mitarbeitende (DE, EN, JA, ZH, KO).  
@@ -112,9 +125,10 @@ Die Kernaufgabe des KI-Beauftragten ist nicht technische Umsetzung, sondern **st
 | **Microsoft 365** | Copilot-Einführung als konkretes Szenario |
 | **Stakeholder-Analyse** | CISO, DSB, IT-Leiter als Übungsobjekte |
 | **Change Management** | Spannungsfeld Junior vs. alte Garde |
+| **Business Case** | Initiative 3: bisheriges Servicegeschäft gegen Überwachung als laufende Leistung rechnen |
 
 ---
-*Letzte Aktualisierung: November 2026 (Digital-Omnibus-Verordnung zur KI) — Ulrich Nord / Claude (Anthropic)*
+*Letzte Aktualisierung: Dezember 2026 (Marktlage, Initiative 3); November 2026 (Digital-Omnibus-Verordnung zur KI) — Ulrich Nord / Claude (Anthropic)*
 
 ---
 
