@@ -3120,7 +3120,7 @@ hr.divider{border:none;border-top:1px solid var(--rule);margin:1rem 0;}
   <div class="section-header" style="border-left-color:var(--amber)">
     <div class="section-tag">Anhang B · Einordnungshilfe</div>
     <h2>Checkliste Hochrisiko-KI — Prüfreihenfolge nach Art. 6 KI-VO</h2>
-    <p>Beantworte die Prüffaktoren mit Ja, Nein oder Unklar. Die Checkliste folgt der Prüfreihenfolge des Art. 6: Definition → Anhang I → Anhang III → Profiling → Ausnahme nach Abs. 3. Für die Ausnahme genügt eine der Bedingungen lit. a bis d, wenn kein erhebliches Risiko besteht; es wird nichts gegeneinander aufgerechnet. Die Ausnahme prüft und dokumentiert der Anbieter — als Betreiber forderst Du seine Bewertung an. Das Ergebnis ist eine Orientierungshilfe und ersetzt nicht die abschließende rechtliche Bewertung.</p>
+    <p>Beantworte die Prüffaktoren mit Ja, Nein oder Unklar. Die Checkliste folgt der Prüfreihenfolge: Definition → Verbot nach Art. 5 → Anhang I → Anhang III → Profiling → wesentlicher Einfluss → Ausnahme nach Art. 6 Abs. 3. Was nach Art. 5 verboten ist, wird gar nicht erst eingestuft. Für die Ausnahme genügt eine der Bedingungen lit. a bis d, wenn kein erhebliches Risiko besteht; es wird nichts gegeneinander aufgerechnet. Die Ausnahme prüft und dokumentiert der Anbieter — als Betreiber forderst Du seine Bewertung an. Das Ergebnis ist eine Orientierungshilfe und ersetzt nicht die abschließende rechtliche Bewertung.</p>
     <div class="kursreferenz"><span style="font-family:var(--font-mono);font-size:0.68rem;background:var(--navy);color:#fff;padding:0.15em 0.5em;border-radius:3px;margin-right:0.4em">Grundlage noch Entwurf · geprüft 29.10.2026 · nächste Prüfung: Januar 2027 (endgültige Leitlinien bis Jahresende 2026 erwartet)</span> Grundlage: <a href="https://digital-strategy.ec.europa.eu/en/library/draft-commission-guidelines-classification-high-risk-ai-systems" target="_blank" rel="noopener">Draft Guidelines on the Classification of High-Risk AI Systems</a> (EU-Kommission, 19.05.2026)</div>
   </div>
 
@@ -3191,7 +3191,20 @@ hr.divider{border:none;border-top:1px solid var(--rule);margin:1rem 0;}
       </div>
     </div>
 
-    <div class="hr-factor" id="hrf-v2">
+    <div class="hr-factor" id="hrf-a5">
+ <div>
+  <div class="hr-fid">A5 &middot; vorgelagerte Stufe</div>
+  <div class="hr-flabel">F&auml;llt der Einsatzzweck unter eine verbotene Praxis nach Art. 5 KI-VO?</div>
+  <div class="hr-fhint">Unter anderem: Social Scoring durch &ouml;ffentliche oder private Stellen, Emotionserkennung am Arbeitsplatz und in Bildungseinrichtungen, Ausnutzen von Schw&auml;chen aufgrund des Alters, einer Behinderung oder einer sozialen oder wirtschaftlichen Lage, biometrische Kategorisierung nach sensiblen Merkmalen. Seit dem 2. Dezember 2026 kommen zwei weitere Verbote hinzu.</div>
+  <div class="hr-fref">Art. 5 KI-VO</div>
+ </div>
+ <div class="hr-radio">
+  <label><input type="radio" name="hra5" value="ja" onchange="hrScore()"><span>Ja</span></label>
+  <label><input type="radio" name="hra5" value="nein" onchange="hrScore()"><span>Nein</span></label>
+  <label><input type="radio" name="hra5" value="unklar" onchange="hrScore()"><span>Unklar</span></label>
+ </div>
+</div>
+<div class="hr-factor" id="hrf-v2">
       <div>
         <div class="hr-fid">V2</div>
         <div class="hr-flabel">Fällt der Einsatzzweck in einen der acht Bereiche nach Anhang III?</div>
@@ -3368,10 +3381,10 @@ hr.divider{border:none;border-top:1px solid var(--rule);margin:1rem 0;}
     function hrVal(n){ const e=document.querySelector('input[name="hr'+n+'"]:checked'); return e?e.value:null; }
 
     window.hrScore = function(){
-      const v1=hrVal('v1'),v2=hrVal('v2'),v3=hrVal('v3'),h2=hrVal('h2');
+      const v1=hrVal('v1'),v2=hrVal('v2'),v3=hrVal('v3'),a5=hrVal('a5'),h1=hrVal('h1'),h2=hrVal('h2'),h3=hrVal('h3'),h4=hrVal('h4');
       const rBox=document.getElementById('hr-result'),rL=document.getElementById('hr-rlabel'),rD=document.getElementById('hr-rdetail'),rS=document.getElementById('hr-rscore');
 
-      ['v1','v2','v3','h1','h2','h3','h4','f1','f2','f3','f4'].forEach(n=>{
+      ['v1','v2','v3','a5','h1','h2','h3','h4','f1','f2','f3','f4'].forEach(n=>{
         const v=hrVal(n),c=document.getElementById('hrf-'+n);
         if(!c)return;
         c.classList.remove('hr-ans-ja-risk','hr-ans-ja-filter','hr-ans-nein','hr-ans-unklar');
@@ -3388,46 +3401,57 @@ hr.divider{border:none;border-top:1px solid var(--rule);margin:1rem 0;}
         }
       });
 
-      const pb=(h2==='ja'), pbUnklar=(h2==='unklar');
+      // Die Ausnahme ist gesperrt, sobald Profiling vorliegt oder ungeklaert ist
+      // oder das System die Entscheidung wesentlich beeinflusst.
+      const pb=(h2==='ja'), pbUnklar=(h2==='unklar'), einfluss=(h1==='ja'||h1==='unklar');
       ['hrf-f1','hrf-f2','hrf-f3','hrf-f4'].forEach(id=>{
         const e=document.getElementById(id);
-        if(pb||pbUnklar)e.classList.add('hr-disabled');else e.classList.remove('hr-disabled');
+        if(pb||pbUnklar||einfluss)e.classList.add('hr-disabled');else e.classList.remove('hr-disabled');
       });
 
       ['hrdot-hr','hrdot-phr','hrdot-gz','hrdot-pnhr','hrdot-nhr'].forEach(id=>{
         const d=document.getElementById(id);d.classList.remove('hr-act','hr-d-hr','hr-d-phr','hr-d-gz','hr-d-pnhr','hr-d-nhr');
       });
 
-      if(v1==='nein'){setHR(rBox,rL,rD,rS,'','Kein KI-System','Das System erfüllt nicht die Definition eines KI-Systems nach Art. 3 Abs. 1 KI-VO. Die Verordnung ist nicht anwendbar.','—');return;}
-      // Pruefreihenfolge: Definition → Anhang I → Anhang III → Profiling → Filter.
-      // Anhang I geht allen Filtern vor, auch wenn zusaetzlich Anhang III vorliegt.
-      if(v1==='unklar'){setHR(rBox,rL,rD,rS,'hr-lv-gz','Definition noch offen','Ob überhaupt ein KI-System nach Art. 3 Nr. 1 KI-VO vorliegt, ist nicht geklärt. Bis zur Klärung wie ein KI-System behandeln.','Definition offen');actDot('hrdot-gz','hr-d-gz');return;}
-      if(v3==='ja'){setHR(rBox,rL,rD,rS,'hr-lv-hr','Hochrisiko nach Art. 6 Abs. 1 (Anhang I)','Produkt oder Sicherheitskomponente mit Drittkonformitätsbewertung. Der Filter nach Art. 6 Abs. 3 gilt hier nicht — auch dann nicht, wenn zusätzlich ein Anwendungsfall nach Anhang III vorliegt.','Anhang-I-Route');actDot('hrdot-hr','hr-d-hr');return;}
-      if(v3==='unklar'){setHR(rBox,rL,rD,rS,'hr-lv-gz','Anhang-I-Prüfung offen','Ob das System unter Anhang I mit Drittkonformitätsbewertung fällt, ist nicht geklärt. Diese Frage geht allen Filtern vor und ist zuerst zu beantworten.','Anhang I offen');actDot('hrdot-gz','hr-d-gz');return;}
-      if(v1===null||v2===null||v3===null){setHR(rBox,rL,rD,rS,'','Bitte Vorprüfung vollständig beantworten','V1 bis V3 entscheiden, ob Art. 6 überhaupt greift. Bitte alle drei beantworten.','');return;}
-      if(v2==='nein'){setHR(rBox,rL,rD,rS,'hr-lv-nhr','Kein Hochrisiko-System','Weder Anhang III noch Anhang I mit Drittkonformitätsbewertung. Art. 6 greift nicht.','');actDot('hrdot-nhr','hr-d-nhr');return;}
-      if(v2==='unklar'){setHR(rBox,rL,rD,rS,'hr-lv-gz','Anhang-III-Prüfung offen','Ob ein Anwendungsfall nach Anhang III vorliegt, ist nicht geklärt. Der Filter nach Art. 6 Abs. 3 ist erst danach zu prüfen.','Anhang III offen');actDot('hrdot-gz','hr-d-gz');return;}
-      if(pb){setHR(rBox,rL,rD,rS,'hr-lv-hr','Eindeutig Hochrisiko — Profiling','Profiling natürlicher Personen: Art. 6 Abs. 3 Filter greift nie (Art. 6 Abs. 3 UAbs. 3).','Profiling blockiert alle Filter');actDot('hrdot-hr','hr-d-hr');return;}
-      if(pbUnklar){setHR(rBox,rL,rD,rS,'hr-lv-hr','Hochrisiko bis zur Klärung — Profiling unklar','Solange offen ist, ob das System ein Profiling natürlicher Personen durchführt, greift der Filter nach Art. 6 Abs. 3 nicht (Art. 6 Abs. 3 UAbs. 3). Erst klären, dann einstufen.','Profiling unklar');actDot('hrdot-hr','hr-d-hr');return;}
-
-      if(h2===null){setHR(rBox,rL,rD,rS,'','Bitte Profiling (H2) beantworten','Bei Profiling natürlicher Personen greift die Ausnahme nach Art. 6 Abs. 3 nie. Diese Frage ist deshalb zuerst zu klären.','');return;}
-
-      // Entscheidungslogik statt Punktwert: Art. 6 Abs. 3 ist keine Abwaegung.
-      // Eine Bedingung lit. a–d genuegt, wenn kein erhebliches Risiko besteht (H1, H3, H4).
-      const F=['f1','f2','f3','f4'].map(hrVal), H=['h1','h3','h4'].map(hrVal);
-      const fJa=F.includes('ja'), fOffen=F.includes(null), fUnklar=F.includes('unklar');
-      const hJa=H.includes('ja'), hOffen=H.includes(null), hUnklar=H.includes('unklar');
-      const beantw=[...F,...H].filter(x=>x!==null).length;
-      const stand='Beantwortet: '+beantw+'/7 nach der Vorprüfung';
+      // Auslegungshinweise. Sie verschieben das Ergebnis nicht, denn H3 und H4
+      // sind keine Tatbestandsmerkmale des Art. 6, sondern Auslegungshilfen.
+      const hinw=[];
+      if(h3==='ja')hinw.push('H3 steht auf Ja: Prüfe, ob mehrere Komponenten zusammen einen Hochrisiko-Zweck verfolgen. Maßgeblich ist der Zweck des Gesamtsystems, nicht der Zuschnitt der Einzelteile.');
+      if(h4==='ja')hinw.push('H4 steht auf Ja: Ein Ausschluss von Hochrisiko-Nutzungen muss technisch und vertraglich tragen. Ein Hinweis in den Nutzungsbedingungen genügt dafür nicht.');
+      const zus=hinw.length?'<br><br><strong>Hinweise zur Auslegung:</strong> '+hinw.join(' '):'';
       const anbieter=' Die Ausnahme prüft und dokumentiert der Anbieter vor dem Inverkehrbringen (Art. 6 Abs. 4); als Betreiber die Bewertung des Anbieters anfordern und aufbewahren.';
+      function erg(cls,label,detail,stand,dot){setHR(rBox,rL,rD,rS,cls,label,detail+zus,stand);if(dot)actDot(dot,'hr-d-'+dot.replace('hrdot-',''));}
 
-      if(!fJa&&fOffen){setHR(rBox,rL,rD,rS,'','Bitte Ausnahmebedingungen F1 bis F4 bewerten','Anwendungsfall nach Anhang III ohne Profiling. Jetzt ist zu klären, ob eine der Bedingungen des Art. 6 Abs. 3 lit. a bis d erfüllt ist.',stand);return;}
-      if(!fJa&&fUnklar){setHR(rBox,rL,rD,rS,'hr-lv-phr','Hochrisiko bis zur Klärung — Ausnahme offen','Keine Ausnahmebedingung ist sicher erfüllt, mindestens eine ist unklar. Bis zur Klärung als Hochrisiko-System nach Art. 6 Abs. 2 behandeln.',stand);actDot('hrdot-phr','hr-d-phr');return;}
-      if(!fJa){setHR(rBox,rL,rD,rS,'hr-lv-hr','Hochrisiko nach Art. 6 Abs. 2 (Anhang III)','Anwendungsfall nach Anhang III, und keine der Bedingungen des Art. 6 Abs. 3 lit. a bis d ist erfüllt. Anforderungen aus Kapitel III KI-VO vollständig erfüllen.',stand);actDot('hrdot-hr','hr-d-hr');return;}
-      if(hJa){setHR(rBox,rL,rD,rS,'hr-lv-phr','Ausnahme greift voraussichtlich nicht','Mindestens eine Ausnahmebedingung ist bejaht, zugleich aber ein Hochrisiko-Indikator (H1, H3 oder H4). Wer den Ausgang einer Entscheidung wesentlich beeinflusst oder Teil eines Gesamtsystems mit Hochrisiko-Zweck ist, erfüllt die Ausnahme in der Regel nicht. Als Hochrisiko behandeln und juristisch prüfen lassen.',stand);actDot('hrdot-phr','hr-d-phr');return;}
-      if(hOffen){setHR(rBox,rL,rD,rS,'','Bitte H1, H3 und H4 bewerten','Eine Ausnahmebedingung ist bejaht. Die Ausnahme greift nur, wenn kein erhebliches Risiko besteht — dafür fehlen noch Antworten.',stand);return;}
-      if(hUnklar){setHR(rBox,rL,rD,rS,'hr-lv-gz','Grauzone — vertiefte Prüfung nötig','Eine Ausnahmebedingung ist bejaht, aber mindestens ein Hochrisiko-Indikator ist unklar. Einzelfallbewertung mit juristischer Unterstützung erforderlich; bis dahin vorsorglich wie Hochrisiko behandeln.'+anbieter,stand);actDot('hrdot-gz','hr-d-gz');return;}
-      setHR(rBox,rL,rD,rS,'hr-lv-pnhr','Ausnahme nach Art. 6 Abs. 3 kann greifen','Mindestens eine Bedingung lit. a bis d ist bejaht, kein Profiling, kein Hochrisiko-Indikator. Dann gilt das System nicht als hochriskant — vorausgesetzt, die Bewertung ist dokumentiert und das System registriert (Art. 6 Abs. 4).'+anbieter,stand);actDot('hrdot-pnhr','hr-d-pnhr');
+      // Prüfreihenfolge: Definition → Verbot nach Art. 5 → Anhang I → Anhang III
+      // → Profiling → wesentlicher Einfluss → Bedingungen lit. a bis d.
+      if(v1==='nein'){erg('','Kein KI-System','Das System erfüllt nicht die Definition eines KI-Systems nach Art. 3 Abs. 1 KI-VO. Die Verordnung ist nicht anwendbar.','—',null);return;}
+      if(v1==='unklar'){erg('hr-lv-gz','Definition noch offen','Ob überhaupt ein KI-System nach Art. 3 Nr. 1 KI-VO vorliegt, ist nicht geklärt. Bis zur Klärung wie ein KI-System behandeln.','Vorprüfung','hrdot-gz');return;}
+
+      if(a5==='ja'){erg('hr-lv-hr','Verbotene Praxis nach Art. 5','Der Einsatzzweck fällt unter ein Verbot des Art. 5 KI-VO. Damit stellt sich die Frage der Hochrisiko-Einstufung nicht mehr: Was verboten ist, wird nicht durch Dokumentation zulässig. Die Prüfung endet hier.','Vorprüfung','hrdot-hr');return;}
+      if(a5==='unklar'){erg('hr-lv-hr','Verbotsprüfung offen','Ob der Einsatzzweck unter ein Verbot des Art. 5 KI-VO fällt, ist nicht geklärt. Diese Frage geht der Einstufung vor und ist zuerst zu beantworten.','Vorprüfung','hrdot-hr');return;}
+
+      if(v3==='ja'){erg('hr-lv-hr','Hochrisiko nach Art. 6 Abs. 1 (Anhang I)','Produkt oder Sicherheitskomponente mit Drittkonformitätsbewertung. Die Ausnahme nach Art. 6 Abs. 3 gilt nur für Anhang III und greift hier nicht.','Vorprüfung','hrdot-hr');return;}
+      if(v3==='unklar'){erg('hr-lv-gz','Anhang-I-Prüfung offen','Ob das System unter Anhang I mit Drittkonformitätsbewertung fällt, ist nicht geklärt. Diese Frage geht der Ausnahme nach Art. 6 Abs. 3 vor.','Vorprüfung','hrdot-gz');return;}
+
+      if(v1===null||v2===null||v3===null||a5===null){erg('','Bitte Vorprüfung vollständig beantworten','V1, A5, V2 und V3 entscheiden, ob und wie Art. 6 greift. Bitte alle vier beantworten.','',null);return;}
+
+      if(v2==='nein'){erg('hr-lv-nhr','Kein Hochrisiko-System','Weder Anhang III noch Anhang I mit Drittkonformitätsbewertung. Art. 6 greift nicht. Transparenzpflichten nach Art. 50 und die KI-Kompetenz nach Art. 4 können trotzdem gelten.','Vorprüfung','hrdot-nhr');return;}
+      if(v2==='unklar'){erg('hr-lv-gz','Anhang-III-Prüfung offen','Ob ein Anwendungsfall nach Anhang III vorliegt, ist nicht geklärt. Die Ausnahme nach Art. 6 Abs. 3 ist erst danach zu prüfen.','Vorprüfung','hrdot-gz');return;}
+
+      if(h2===null){erg('','Bitte Profiling (H2) beantworten','Bei Profiling natürlicher Personen greift die Ausnahme nach Art. 6 Abs. 3 nie. Diese Frage ist deshalb zuerst zu klären.','',null);return;}
+      if(pb){erg('hr-lv-hr','Eindeutig Hochrisiko — Profiling','Das System nimmt ein Profiling natürlicher Personen vor. Damit gilt es immer als hochriskant; die Ausnahme nach Art. 6 Abs. 3 greift nie (Art. 6 Abs. 3 UAbs. 3).','Profiling sperrt die Ausnahme','hrdot-hr');return;}
+      if(pbUnklar){erg('hr-lv-hr','Hochrisiko bis zur Klärung — Profiling unklar','Solange offen ist, ob das System ein Profiling natürlicher Personen durchführt, greift die Ausnahme nicht. Ein ungeklärtes Ausschlusskriterium führt nie zur Entwarnung.','Profiling sperrt die Ausnahme','hrdot-hr');return;}
+
+      if(h1===null){erg('','Bitte H1 beantworten','Die Ausnahme setzt voraus, dass das System das Ergebnis der Entscheidungsfindung nicht wesentlich beeinflusst (Art. 6 Abs. 3 UAbs. 1). Diese Frage gehört zum Tatbestand, nicht zur Abwägung.','',null);return;}
+      if(h1==='ja'){erg('hr-lv-hr','Hochrisiko — wesentlicher Einfluss','Das System prägt die Substanz der Entscheidung. Die Ausnahme setzt aber voraus, dass kein erhebliches Risiko besteht, auch indem das System das Ergebnis der Entscheidungsfindung nicht wesentlich beeinflusst (Art. 6 Abs. 3 UAbs. 1). Es bleibt beim Regelfall.','Tatbestand der Ausnahme','hrdot-hr');return;}
+      if(h1==='unklar'){erg('hr-lv-hr','Hochrisiko bis zur Klärung — Einfluss unklar','Ob das System die Entscheidung wesentlich beeinflusst, gehört zum Tatbestand der Ausnahme. Bis zur Klärung bleibt es beim Regelfall.','Tatbestand der Ausnahme','hrdot-hr');return;}
+
+      const F=['f1','f2','f3','f4'].map(hrVal);
+      const fJa=F.includes('ja'), fOffen=F.includes(null), fUnklar=F.includes('unklar');
+      if(!fJa&&fOffen){erg('','Bitte Ausnahmebedingungen F1 bis F4 bewerten','Anwendungsfall nach Anhang III, kein Profiling, kein wesentlicher Einfluss. Jetzt ist zu klären, ob eine der Bedingungen des Art. 6 Abs. 3 lit. a bis d erfüllt ist. Eine genügt.','',null);return;}
+      if(!fJa&&fUnklar){erg('hr-lv-phr','Hochrisiko bis zur Klärung — Ausnahme offen','Keine Ausnahmebedingung ist sicher erfüllt, mindestens eine ist unklar. Bis zur Klärung als Hochrisiko behandeln.','Ausnahme nach Art. 6 Abs. 3','hrdot-phr');return;}
+      if(!fJa){erg('hr-lv-hr','Hochrisiko nach Art. 6 Abs. 2 (Anhang III)','Anwendungsfall nach Anhang III, und keine der Bedingungen des Art. 6 Abs. 3 lit. a bis d ist erfüllt. Die Anforderungen aus Kapitel III sind zu erfüllen.','Ausnahme nach Art. 6 Abs. 3','hrdot-hr');return;}
+      erg('hr-lv-pnhr','Ausnahme nach Art. 6 Abs. 3 kann greifen','Mindestens eine Bedingung lit. a bis d ist bejaht, kein Profiling, kein wesentlicher Einfluss auf die Entscheidung. Dann gilt das System nicht als hochriskant — vorausgesetzt, es birgt auch sonst kein erhebliches Risiko für Gesundheit, Sicherheit oder Grundrechte.'+anbieter,'Ausnahme nach Art. 6 Abs. 3','hrdot-pnhr');
     };
 
     function setHR(b,l,d,s,cls,label,detail,sc){b.className='hr-result '+(cls||'');l.textContent=label;d.innerHTML=detail;s.textContent=sc;}
