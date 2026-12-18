@@ -12,9 +12,6 @@
   --block-b:#7a3a2a;--block-b-soft:#f5ece8;
   --block-c:#5a3a7a;--block-c-soft:#f0eaf7;
   --block-d:#0a5a7a;--block-d-soft:#e0eff7;
-  --level-1:#5a6a2a;--level-1-soft:#f2f5e0;
-  --level-2:#7a5a10;--level-2-soft:#fdf4e0;
-  --level-3:#6a2a5a;--level-3-soft:#f7e8f2;
   --correct:#2a7a50;--correct-bg:#eaf5ee;--correct-border:#a0d8b8;
   --wrong:#9a2a2a;--wrong-bg:#faeaea;--wrong-border:#d8a0a0;
 }
@@ -47,11 +44,6 @@ a{color:var(--accent);}
 .badge-d{background:var(--block-d-soft);color:var(--block-d);}
 .block-row-text{font-size:12px;color:var(--ink);font-weight:500;}
 .block-row-sub{font-size:11px;color:var(--muted);}
-.level-legend{margin-top:.8rem;display:flex;gap:.5rem;flex-wrap:wrap;}
-.level-pill{font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace;font-size:10px;padding:3px 10px;border-radius:100px;}
-.lp1{background:var(--level-1-soft);color:var(--level-1);}
-.lp2{background:var(--level-2-soft);color:var(--level-2);}
-.lp3{background:var(--level-3-soft);color:var(--level-3);}
 .btn-start{width:100%;padding:.75rem;background:var(--ink);color:#fff;border:none;border-radius:8px;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;font-size:15px;font-weight:500;cursor:pointer;margin-top:1.2rem;transition:background .15s;}
 .btn-start:hover{background:#333;}
 .btn-start:disabled{background:#aaa;cursor:not-allowed;}
@@ -68,10 +60,6 @@ a{color:var(--accent);}
 .q-card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
 .q-card-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;flex-wrap:wrap;}
 .q-num{font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);}
-.level-tag{font-family:"SFMono-Regular", Consolas, "Liberation Mono", monospace;font-size:10px;padding:3px 10px;border-radius:100px;}
-.lt1{background:var(--level-1-soft);color:var(--level-1);}
-.lt2{background:var(--level-2-soft);color:var(--level-2);}
-.lt3{background:var(--level-3-soft);color:var(--level-3);}
 .q-text{font-size:15px;font-weight:500;line-height:1.55;margin-bottom:.9rem;}
 /* OPTIONS */
 .opt-list{display:flex;flex-direction:column;gap:.5rem;}
@@ -147,7 +135,6 @@ a{color:var(--accent);}
   <h1>Einschätzung<br>KI-Kompetenz</h1>
   <div class="header-meta">
     <span>12 Fragen · 4 Themenblöcke</span>
-    <span>Je 3 Stufen: Level 1 · 2 · 3</span>
     <span>ca. 10–15 Minuten</span>
   </div>
   <div class="header-meta header-hinweis"><span>Eine oder mehrere Antworten können richtig sein.</span></div>
@@ -163,13 +150,8 @@ a{color:var(--accent);}
     <span class="field-label">Ihr Name (oder Teilnehmer-Nummer)</span>
     <input type="text" id="participant-name" class="setup-input"
       placeholder="z. B. Maria M. oder TN-12" oninput="checkReady()">
-    <div class="level-legend">
-      <span class="level-pill lp1">Level 1 · Einsteiger</span>
-      <span class="level-pill lp2">Level 2 · Grundkenntnisse</span>
-      <span class="level-pill lp3">Level 3 · Fortgeschritten</span>
-    </div>
     <div class="block-legend">
-      <div class="block-legend-title">4 Themenblöcke · je 3 Fragen (L1 / L2 / L3)</div>
+      <div class="block-legend-title">4 Themenblöcke · je 3 Fragen</div>
       <div class="block-row"><span class="block-badge badge-a">Block A</span>
         <div><div class="block-row-text">KI-Grundlagen &amp; Technologie</div>
         <div class="block-row-sub">Modelle, Typen, Funktionsprinzipien</div></div></div>
@@ -206,7 +188,7 @@ a{color:var(--accent);}
     <div class="result-sub" id="result-sub"></div>
     <div class="stats-row" id="stats-row"></div>
     <div class="comp-section">
-      <div class="comp-section-title">Kompetenzprofil — Ergebnis je Block &amp; Level</div>
+      <div class="comp-section-title">Kompetenzprofil — Ergebnis je Block und Frage</div>
       <div id="comp-bars"></div>
     </div>
     <div style="margin-top:.8rem;display:flex;justify-content:center;">
@@ -230,7 +212,7 @@ var ALL_QUESTIONS = [
 
 /* BLOCK A */
 {block:'A',level:1,
- q:'Was ist künstliche Intelligenz (KI) im einfachsten Sinne?',
+ q:'Welche Beschreibung(en) trifft oder treffen auf künstliche Intelligenz (KI) im einfachsten Sinne zu?',
  opts:['Computersysteme, die Aufgaben ausführen, die normalerweise menschliche Intelligenz erfordern',
        'Ein Betriebssystem, das ausschließlich auf Apple-Geräten läuft',
        'Eine Programmiersprache für wissenschaftliche Berechnungen',
@@ -256,12 +238,12 @@ var ALL_QUESTIONS = [
        'LLMs verfügen nachweisbar über Verständnis und Bewusstsein',
        'Ihr im Modell gespeichertes Wissen endet mit dem Trainingsstand; neuere Ereignisse kennen sie nur, wenn ein Werkzeug wie eine Websuche sie während der Anfrage liefert'],
  correct:[0,1,3],
- exp:'Halluzination und Nicht-Determinismus sind dokumentierte Eigenschaften von LLMs. Das im Modell gespeicherte Wissen reicht nur bis zum Trainingsstichtag (Knowledge Cutoff). Viele KI-Anwendungen ergänzen es über eine Websuche oder angebundene Dokumente — das Modell liest diese Informationen dann während der Anfrage, gelernt hat es sie nicht. LLMs simulieren Sprache statistisch — echtes Verständnis oder Bewusstsein in unserem Sinne ist nicht vorhanden, obwohl dieses Thema "heiss" diskutiert wird.',
+ exp:'Halluzination und Nicht-Determinismus sind dokumentierte Eigenschaften von LLMs. Das im Modell gespeicherte Wissen reicht nur bis zum Trainingsstichtag (Knowledge Cutoff). Viele KI-Anwendungen ergänzen es über eine Websuche oder angebundene Dokumente — das Modell liest diese Informationen dann während der Anfrage, gelernt hat es sie nicht. LLMs simulieren Sprache statistisch — echtes Verständnis oder Bewusstsein in unserem Sinne ist nicht vorhanden, obwohl dieses Thema „heiß“ diskutiert wird.',
  src:'NIST AI RMF — Trustworthiness', url:'https://airc.nist.gov/airmf-resources/usecases/'},
 
 /* BLOCK B */
 {block:'B',level:1,
- q:'Was ist oder sind das zentrale Ziel(e) des EU AI Acts (KI-VO)?',
+ q:'Welches Ziel oder welche Ziele verfolgt der EU AI Act (KI-VO)?',
  opts:['KI-Systeme in der EU nach ihrem Risiko für Menschen zu regulieren',
        'Alle KI-Systeme in der EU zu verbieten',
        'Einen einheitlichen KI-Entwicklungsstandard für europäische Softwareunternehmen festzulegen',
@@ -274,10 +256,10 @@ var ALL_QUESTIONS = [
  q:'Welche Pflicht(en) hat ein Unternehmen als Betreiber eines Hochrisiko-KI-Systems?',
  opts:['Sicherstellen, dass qualifizierte Mitarbeitende das System mit menschlicher Aufsicht betreiben',
        'Protokolldaten (Logs) für Behördenanfragen aufbewahren',
-       'Das KI-System bei der natioanlen Aufsichtsbehörde, ggf. auch der EU registrieren',
+       'Das KI-System bei der nationalen Aufsichtsbehörde, ggf. auch der EU registrieren',
        'KI-Entscheidungen ohne menschliche Überprüfung automatisch umsetzen'],
  correct:[0,1],
- exp:'Betreiber müssen menschliche Aufsicht sicherstellen (A/Art. 26 KI-VO) und Protokolldaten aufbewahren (B/Art. 19 KI-VO). Entwicklung und Registrierung ist eine Anbieter-, keine Betreiberpflicht."Ohne menschliche Überprüfung" widerspricht dem Gedanken des "Human in the Loop"',
+ exp:'Betreiber müssen die menschliche Aufsicht geeigneten und kompetenten Personen übertragen (Art. 26 Abs. 2 KI-VO) und die automatisch erzeugten Protokolle mindestens sechs Monate aufbewahren (Art. 26 Abs. 6 KI-VO). Die Registrierung ist grundsätzlich Sache des Anbieters (Art. 49 Abs. 1 KI-VO); Betreiber registrieren nur, wenn sie Behörden sind oder in deren Namen handeln (Art. 49 Abs. 3 KI-VO). Entscheidungen ohne menschliche Überprüfung automatisch umzusetzen, widerspricht der menschlichen Aufsicht („Human in the Loop“).',
  src:'KI-VO Art. 26', url:'https://artificialintelligenceact.eu/article/26/'},
 
 {block:'B',level:3,
@@ -292,7 +274,7 @@ var ALL_QUESTIONS = [
 
 /* BLOCK C */
 {block:'C',level:1,
- q:'Was versteht man unter einem "KI-Risiko"?',
+ q:'Welche Beschreibung(en) trifft oder treffen auf ein „KI-Risiko“ zu?',
  opts:['Die Möglichkeit, dass ein KI-System unerwünschte oder schädliche Auswirkungen hat',
        'Die Kosten für die Anschaffung von KI-Software',
        'Die Wahrscheinlichkeit, dass ein KI-Projekt das Budget überschreitet',
@@ -302,17 +284,17 @@ var ALL_QUESTIONS = [
  src:'KI-VO Art. 9 / NIST AI RMF', url:'https://airc.nist.gov/airmf-resources/airmf/'},
 
 {block:'C',level:2,
- q:'Was ist oder sind die besonderen Herausforderung(en) des Risikomanagements bei KI-Systemen?',
- opts:['Die Entwicklung der Technologie macht Abweichungen vom Erwarteten und deren Auswirkung besonders schwierig vorherzusagen',
-       'Agentische, d.h. zum Teil selbstständig agierende KI-Systeme stellen möglicherweise ein exponentiell ansteigendes Risiko dar',
-       'Festlegung des Gehaltsniveaus für KI-Entwickler',
-       'Erstellung eines Marketingplans für das KI-System'],
+ q:'Welche Aussage(n) zu den besonderen Herausforderungen des Risikomanagements bei KI-Systemen ist oder sind korrekt?',
+ opts:['Das Verhalten von KI-Systemen lässt sich schwerer vorhersagen und testen als das klassischer Software',
+       'Agentische KI-Systeme handeln zum Teil selbstständig über mehrere Schritte; Fehler können wirken, bevor ein Mensch sie bemerkt',
+       'KI-Risiken lassen sich mit einer Prüfung vor der Einführung abschließend bewerten',
+       'Zu den besonderen Herausforderungen gehört die Erstellung eines Marketingplans für das KI-System'],
  correct:[0,1],
- exp:'Eine Risikobewertung umfasst die Identifikation von Schäden und Betroffenen sowie die Bewertung von Eintrittswahrscheinlichkeit und Schadensausmaß — das klassische Risikomatrix-Prinzip nach ISO 31000 und Art. 9 KI-VO. Gehaltsfragen und Marketingpläne gehören nicht dazu.',
- src:'KI-VO Art. 9 / ISO 31000', url:'https://artificialintelligenceact.eu/article/9/'},
+ exp:'KI-Systeme lernen meist aus Daten und sind oft undurchsichtig. Wie sie sich in neuen Situationen verhalten, lässt sich deshalb schwerer vorhersagen und testen als bei klassischer Software, und ihr Verhalten kann sich im Betrieb verändern (Drift). Agentische KI-Systeme handeln zum Teil selbstständig über mehrere Schritte und können dabei Daten ändern oder Zahlungen auslösen. Fehlerhafte oder nicht autorisierte Aktionen wirken dann, ohne dass ein Mensch jeden Schritt freigibt, und eine wirksame menschliche Kontrolle wird schwieriger. Damit entstehen neue Risiken, deren Ausmaß sich noch schwer abschätzen lässt (siehe <a href="https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/" target="_blank">Singapur, Model AI Governance Framework for Agentic AI, 2026</a>). Weil sich Verhalten und Umfeld im Betrieb verändern, lässt sich das Risiko nicht mit einer einzigen Prüfung vor der Einführung abschließend bewerten. Ein Marketingplan ist keine Aufgabe des Risikomanagements.',
+ src:'NIST AI RMF 1.0, Anhang B: Unterschiede zu klassischer Software', url:'https://airc.nist.gov/airmf-resources/airmf/appendices/app-b-how-ai-risks-differ-from-traditional-software-risks/'},
 
 {block:'C',level:3,
- q:'Welche Aussagen zu KI-Governance und ISO/IEC 42001 sind korrekt?',
+ q:'Welche Aussage(n) zu KI-Governance und ISO/IEC 42001 ist oder sind korrekt?',
  opts:['ISO/IEC 42001 beschreibt Anforderungen an ein KI-Managementsystem (AIMS) für Organisationen',
        'Ein KI-Inventar dokumentiert alle eingesetzten KI-Systeme mit Risikoklassen und Verantwortlichen',
        'ISO/IEC 42001 gilt ausschließlich für KI-Anbieter — Unternehmen, die KI nur nutzen, sind nicht betroffen',
@@ -323,20 +305,20 @@ var ALL_QUESTIONS = [
 
 /* BLOCK D */
 {block:'D',level:1,
- q:'Wofür ist ein KI-Beauftragter in einem Unternehmen hauptsächlich zuständig?',
- opts:['Für die verantwortungsvolle Steuerung und Überwachung des KI-Einsatzes im Unternehmen',
-       'Für die Programmierung, Validierung und das Depolyment der KI-Systeme',
-       'Für die Verhandlungen mit den Anbieter von KI-Modellen und -Systemen',
-       'Für die Planung des Personalbedarfs im "AI Center of Excellence"'],
+ q:'Welche Aussage(n) zu den Hauptaufgaben von KI-Beauftragten im Unternehmen ist oder sind korrekt?',
+ opts:['Sie sorgen dafür, dass der KI-Einsatz im Unternehmen erfasst, geregelt und überwacht wird',
+       'Sie sind für Programmierung, Validierung und Deployment der KI-Systeme zuständig',
+       'Sie sind für die Verhandlungen mit den Anbietern von KI-Modellen und -Systemen zuständig',
+       'Sie sind für die Planung des Personalbedarfs im „AI Center of Excellence“ zuständig'],
  correct:[0],
- exp:'Der KI-Beauftragte ist eine Governance- und Koordinationsfunktion: Er stellt sicher, dass KI im Unternehmen verantwortungsvoll, regelkonform und strategisch eingesetzt wird. Programmierung, Einkauf und Personalverwaltung sind keine Kernaufgaben dieser Rolle.',
- src:'KI-VO Art. 26', url:'https://artificialintelligenceact.eu/article/26/'},
+ exp:'Die Rolle ist eine Governance- und Koordinationsfunktion: Sie sorgt dafür, dass der KI-Einsatz im Unternehmen erfasst, geregelt und überwacht wird, und bringt IT, Fachbereiche und Datenschutz zusammen. Gesetzlich vorgeschrieben ist sie nicht; die Pflichten des EU AI Act treffen das Unternehmen als Anbieter oder Betreiber. Entwicklung, Validierung und Deployment liegen in der Regel bei den technischen Teams, Verhandlungen mit Anbietern beim Einkauf, die Personalplanung bei Führungskräften und Personalabteilung. Die Rolle bringt dort Anforderungen ein, führt diese Aufgaben aber nicht selbst aus.',
+ src:'EU-Kommission, Fragen und Antworten zur KI-Kompetenz (Art. 4): keine bestimmte Governance-Struktur vorgeschrieben', url:'https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers'},
 
 {block:'D',level:2,
  q:'Welche(r) Faktor(en) ist bzw. sind entscheidend für die erfolgreiche Einführung von KI in einem Unternehmen?',
  opts:['Frühzeitige und transparente Kommunikation mit den betroffenen Mitarbeitenden',
        'Aktive Einbindung der Mitarbeitenden und Adressierung ihrer Bedenken',
-       'Minimale Information über das Projekts bis zur erfolgreichen Systemeinführung ("Principle of least necessary knowledge")',
+       'Minimale Information über das Projekt bis zur erfolgreichen Systemeinführung („Principle of least necessary knowledge“)',
        'Klarer Fokus auf technische Implementierung statt Change-Management'],
  correct:[0,1],
  exp:'Transparente Kommunikation und die Einbindung der Mitarbeitenden sind die am stärksten belegten Erfolgsfaktoren für KI-Akzeptanz. Geheimhaltung bis zur Einführung erzeugt Misstrauen. Der rein technische Fokus ohne Change-Management ist eine der häufigsten Ursachen für gescheiterte KI-Projekte.',
@@ -360,11 +342,6 @@ var BLOCK_META = {
   B:{label:'Block B',title:'Recht & Compliance',cls:'badge-b'},
   C:{label:'Block C',title:'Risikomanagement & Governance',cls:'badge-c'},
   D:{label:'Block D',title:'Strategie, Change & Schulung',cls:'badge-d'}
-};
-var LEVEL_META = {
-  1:{tag:'Level 1 · Einsteiger',cls:'lt1'},
-  2:{tag:'Level 2 · Grundkenntnisse',cls:'lt2'},
-  3:{tag:'Level 3 · Fortgeschritten',cls:'lt3'}
 };
 
 /* ═══════ STATE ═════════════════════════════════════════════════ */
@@ -418,10 +395,8 @@ function renderQuestions(){
     }
     var card=document.createElement('div');
     card.className='q-card';card.id='qcard-'+qi;
-    var lm=LEVEL_META[q.level];
     var hdr=document.createElement('div');hdr.className='q-card-header';
-    hdr.innerHTML='<span class="q-num">Frage '+(qi+1)+' von '+total+'</span>'
-      +'<span class="level-tag '+lm.cls+'">'+lm.tag+'</span>';
+    hdr.innerHTML='<span class="q-num">Frage '+(qi+1)+' von '+total+'</span>';
     card.appendChild(hdr);
     var qEl=document.createElement('div');qEl.className='q-text';qEl.textContent=q.q;card.appendChild(qEl);
     var ol=document.createElement('div');ol.className='opt-list';
@@ -536,7 +511,7 @@ function showResults(full,partPct){
     +'<div class="stat"><div class="stat-n" style="color:var(--wrong)">'+zero+'</div><div class="stat-l">Nicht<br>erkannt</div></div>'
     +'<div class="stat"><div class="stat-n">'+partPct+'%</div><div class="stat-l">Partial<br>Score</div></div>';
 
-  /* Kompetenzprofil: 3 Level-Zellen je Block */
+  /* Kompetenzprofil: je Block eine Zelle pro Frage */
   var html='';
   ['A','B','C','D'].forEach(function(b){
     var m=BLOCK_META[b];
@@ -549,7 +524,7 @@ function showResults(full,partPct){
       var cls=isFull?'cl-full':ps>0?'cl-partial':'cl-zero';
       var txt=isFull?'✓':ps>0?'~':'✗';
       cells+='<div class="comp-level-cell '+cls+'">'+txt+'</div>';
-      lbls+='<div class="comp-level-lbl">L'+q.level+'</div>';
+      lbls+='<div class="comp-level-lbl">Frage '+(qi+1)+'</div>';
     });
     var bpct=Math.round(bqs.reduce(function(a,q){return a+partialScore(S.questions.indexOf(q));},0)/bqs.length*100);
     html+='<div class="comp-block-row">'
@@ -587,14 +562,12 @@ function renderReview(){
     }
     var pl=partialLabel(qi);
     var card=document.createElement('div');card.className='q-card';card.style.marginBottom='.8rem';
-    var lm=LEVEL_META[q.level];
     var bc=pl.cls==='full'?'background:var(--correct-bg);color:var(--correct);'
       :pl.cls==='partial'?'background:#fdf8e0;color:#7a5a00;border:1px solid #e0c870;'
       :'background:var(--wrong-bg);color:var(--wrong);';
     var hdr=document.createElement('div');
     hdr.style.cssText='display:flex;gap:.6rem;align-items:center;margin-bottom:.5rem;flex-wrap:wrap;';
     hdr.innerHTML='<span class="q-num">Frage '+(qi+1)+'</span>'
-      +'<span class="level-tag '+lm.cls+'">'+lm.tag+'</span>'
       +'<span style="font-size:12px;font-weight:500;padding:2px 10px;border-radius:100px;'+bc+'">'+pl.text+'</span>';
     card.appendChild(hdr);
     var qEl=document.createElement('div');qEl.className='q-text';qEl.style.marginBottom='.7rem';qEl.textContent=q.q;card.appendChild(qEl);
