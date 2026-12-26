@@ -888,7 +888,7 @@ details.ev>.src-row{margin-bottom:.3rem;}
  <div class="feld-gruppe">Bewertung · 1</div>
  <h2>Bewertungs-Check — die acht Fragen vor dem Produktivgang</h2>
  <p class="werkbank-intro">Kein Agent sollte produktiv gesetzt werden („live gehen“), bevor diese beantwortet sind: je Frage eine Einstufung und ein Satz Begründung. In Klammern der Schritt, in dem die Antwort entsteht.</p>
- <div class="note note-amber" style="margin-bottom:.9rem;"><strong>Was dieser Check prüft — und was nicht.</strong> Er prüft die <strong>Betriebsreife</strong>: ob der Agent beherrschbar, messbar und abschaltbar ist. Die <strong>rechtliche Einstufung</strong> — Risikoklasse, Datenschutz, Mitbestimmung — läuft daneben und gehört zur zuständigen Funktion; ein durchgehend grünes Ergebnis ersetzt sie nicht (Reiter <em>Einsatz</em>, Schritt 01). Und: Ab <strong>drei</strong> Fragen, die nicht tragen, ist der Produktivgang nicht mit Auflagen zu heilen — Auflagen setzen voraus, dass die Grundlage steht.</div>
+ <div class="note note-amber" style="margin-bottom:.9rem;"><strong>Was dieser Check prüft — und was nicht.</strong> Er prüft die <strong>Betriebsreife</strong>: ob der Agent beherrschbar, messbar und abschaltbar ist. Die <strong>rechtliche Einstufung</strong> — Risikoklasse, Datenschutz, Mitbestimmung — läuft daneben und gehört zur zuständigen Funktion; ein durchgehend grünes Ergebnis ersetzt sie nicht (Reiter <em>Einsatz</em>, Schritt 01). <strong>So entsteht das Ergebnis:</strong> Eine einzige <strong>Sperre</strong> stoppt den Produktivgang. Nachbessern ist nur mit Frist, verantwortlicher Person und Nachprüfung zulässig; bei den Fragen 3, 5 und 6 — Freigabegrenze, Notbremse, erzwungene Rechte — muss die Nachbesserung vor dem Start abgeschlossen sein. Ab <strong>drei</strong> Fragen, die nicht tragen, ist der Produktivgang nicht mit Auflagen zu heilen: Auflagen setzen voraus, dass die Grundlage steht.</div>
  <div class="feld-gitter drei">
   <label>Agent oder Vorhaben<input type="text" id="ck_name"></label>
   <label>Bewertet von<input type="text" id="ck_wer"></label>
@@ -1086,7 +1086,7 @@ details.ev>.src-row{margin-bottom:.3rem;}
 
 <div class="footer">
  <span>KI-Manager:in · Agentische KI-Systeme</span>
- <span>Ulrich Nord · Stand 24.11.2026</span>
+ <span>Ulrich Nord · Stand 26.12.2026</span>
  <div class="rechtevermerk">© 2026 Ulrich Nord · Alle Rechte vorbehalten. Teilnehmerinnen und Teilnehmer dürfen diese Handreichung für die eigene berufliche Nutzung sowie innerhalb ihres Unternehmens verwenden, speichern, ausdrucken, ausfüllen und weitergeben. Veröffentlichung und Verwendung in eigenen Schulungs- oder Beratungsangeboten bedürfen der schriftlichen Zustimmung.</div>
 </div>
 
@@ -1176,10 +1176,12 @@ var AV = {
   var fragen = document.querySelectorAll('#check .chk');
 
   function stand() {
-    var z = { traegt: 0, nach: 0, sperre: 0, offen: 0 };
-    fragen.forEach(function (f) {
+    var z = { traegt: 0, nach: 0, sperre: 0, offen: 0, vorStart: [] };
+    fragen.forEach(function (f, i) {
       var w = f.querySelector('input[type=radio]:checked');
       if (w) { z[w.value] += 1; } else { z.offen += 1; }
+      // Fragen 3, 5 und 6: Nachbessern muss vor dem Start abgeschlossen sein.
+      if (w && w.value === 'nach' && (i === 2 || i === 4 || i === 5)) { z.vorStart.push(i + 1); }
     });
     return z;
   }
@@ -1194,8 +1196,11 @@ var AV = {
     if (z.nach >= 3) {
       return ['e-rot', 'Produktivgang noch nicht vertretbar', z.nach + ' Fragen tragen nicht. Auflagen heilen einzelne Lücken, nicht eine fehlende Grundlage — nachbessern und neu bewerten.'];
     }
+    if (z.vorStart.length > 0) {
+      return ['e-rot', 'Vor dem Start nachbessern', (z.vorStart.length === 1 ? 'Frage ' : 'Fragen ') + z.vorStart.join(' und ') + ': Freigabegrenze, Notbremse und erzwungene Rechte müssen stehen, bevor der Agent startet — nachbessern und neu bewerten.'];
+    }
     if (z.nach > 0) {
-      return ['e-amber', 'Produktivgang mit Auflagen', z.nach + (z.nach === 1 ? ' Auflage' : ' Auflagen') + ' dokumentieren, mit Frist und verantwortlicher Person.'];
+      return ['e-amber', 'Produktivgang mit Auflagen', z.nach + (z.nach === 1 ? ' Auflage' : ' Auflagen') + ' dokumentieren, mit Frist, verantwortlicher Person und Nachprüfung.'];
     }
     return ['e-gruen', 'Betriebsreife belegt', 'Alle acht Fragen tragen. Das ist die Betriebsreife — rechtliche Einstufung, Datenschutz und Mitbestimmung sind damit nicht geprüft. Die Freigabe erteilt eine benannte Person.'];
   }

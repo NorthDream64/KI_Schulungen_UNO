@@ -482,12 +482,12 @@ Der Rechner f&uuml;hrt in sieben Schritten zum Ergebnis:
     <div class="field">
       <label>Zeitersparnis Grobprüfung</label>
       <input type="number" id="eff_gross" value="70" min="0" max="95" step="5">
-      <div class="unit">% Reduktion — Annahme, im Pilot messen</div>
+      <div class="unit">% Reduktion nach Abzug der Zeit, die das Prüfen der KI-Ergebnisse kostet — Annahme, im Pilot messen</div>
     </div>
     <div class="field">
       <label>Zeitersparnis Feinprüfung</label>
       <input type="number" id="eff_detail" value="50" min="0" max="95" step="5">
-      <div class="unit">% Reduktion — Annahme, im Pilot messen</div>
+      <div class="unit">% Reduktion nach Abzug der Zeit, die das Prüfen der KI-Ergebnisse kostet — Annahme, im Pilot messen</div>
     </div>
 
     <div class="cf-divider"></div>
@@ -619,7 +619,7 @@ Der Rechner f&uuml;hrt in sieben Schritten zum Ergebnis:
       </div>
 <div class="unit" style="font-size:10.5px;color:var(--muted);">KI-Lizenzen sind meist laufende Abonnements und gehören dann hierher, nicht zu den Einmalkosten. Sie umfassen alle anbieterseitigen Kosten wie Support, Re-Training, Monitoring und Updates</div>    </div>
     <div class="field">
-      <label>anteilige Infrastrukturkosten</label>
+      <label>Infrastruktur &amp; Modellkosten <span class="hint">anteilige Infrastruktur; dazu nutzungsabhängige Modellkosten je Anfrage oder Token, soweit nicht in der Lizenz enthalten</span></label>
       <input type="number" id="c_infra" value="" min="0" step="500">
       <div class="unit">€/Jahr</div>
     </div>
@@ -734,7 +734,8 @@ Der Rechner f&uuml;hrt in sieben Schritten zum Ergebnis:
   <p class="herl-fuss">Beide Kennzahlen stehen auf demselben Fall und kommen doch zu verschiedenen Zahlen, weil sie
   verschiedene Fragen beantworten. Der <strong>ROI</strong> rechnet <strong>nach</strong> kalkulatorischer Abschreibung &mdash;
   er fragt, was das Vorhaben im Ergebnis verdient. Die <strong>Amortisation</strong> rechnet <strong>vor</strong> Abschreibung,
-  weil sie fragt, wann das Geld zur&uuml;ck ist, und eine Abschreibung keine Auszahlung ist.
+  weil sie fragt, wann das Geld zur&uuml;ck ist, und eine Abschreibung keine Auszahlung ist. Sie z&auml;hlt hier ab vollem Nutzen;
+  die Monate f&uuml;r Aufbau und Anlaufphase kommen hinzu.
   <span id="ha_hinweis"></span></p>
 
   <div class="cf-divider"></div>
@@ -745,7 +746,7 @@ Der Rechner f&uuml;hrt in sieben Schritten zum Ergebnis:
       <div class="g-foot" id="h_roi_foot">&mdash;</div>
     </div>
     <div class="gauge-card">
-      <div class="g-label">Amortisation <button type="button" class="info no-print" aria-label="Erläuterung">i<span class="tip">Ab wann ist die Investition zurückverdient? Gerechnet aus der <b>Zahlungssicht</b> ab Investitionsbeginn — nicht ab Go-Live — und einschließlich des Einführungsjahrs. Die Farbgrenzen (3 und 7 Jahre) sind <b>gesetzte Orientierungswerte</b>, keine Norm: Welche Amortisationsdauer akzeptabel ist, gibt Dein eigenes Haus vor. Prüf die interne Vorgabe, bevor Du die Ampel in eine Entscheidungsvorlage übernimmst.</span></button></div>
+      <div class="g-label">Amortisation <button type="button" class="info no-print" aria-label="Erläuterung">i<span class="tip">Ab wann ist die Investition zurückverdient? Gerechnet aus der <b>Zahlungssicht</b> und mit vollem Nutzen ab dem ersten Monat. Für die Entscheidung zählt die Zeit <b>ab Investitionsbeginn</b>, nicht ab Go-Live: Rechne die Monate für Aufbau und Anlaufphase hinzu. Die Farbgrenzen (3 und 7 Jahre) sind <b>gesetzte Orientierungswerte</b>, keine Norm: Welche Amortisationsdauer akzeptabel ist, gibt Dein eigenes Haus vor. Prüf die interne Vorgabe, bevor Du die Ampel in eine Entscheidungsvorlage übernimmst.</span></button></div>
       <svg viewBox="0 0 200 152" role="img" aria-labelledby="h_pay_t"><title id="h_pay_t">Tachometer</title><g id="h_pay_arcs"></g><text class="g-scale" id="h_pay_min" x="14" y="114" text-anchor="middle">—</text><text class="g-scale" id="h_pay_max" x="186" y="114" text-anchor="middle">—</text><line class="g-needle" id="h_pay_needle" x1="100" y1="100" x2="100" y2="42" transform="rotate(-90 100 100)"/><line class="g-marke" id="h_pay_marke" x1="100" y1="31" x2="100" y2="17" transform="rotate(0 100 100)" style="display:none"/><circle class="g-hub" cx="100" cy="100" r="5.5"/><text class="g-val" id="h_pay_val" x="100" y="134" text-anchor="middle">—</text><text class="g-unit" id="h_pay_unit" x="100" y="147" text-anchor="middle"></text></svg>
       <div class="g-foot" id="h_pay_foot">&mdash;</div>
     </div>
@@ -834,7 +835,7 @@ Der Rechner f&uuml;hrt in sieben Schritten zum Ergebnis:
 <section class="tab-panel" role="tabpanel" id="tab8" aria-labelledby="btn_tab8">
 <div class="section-card">
   <div class="sec-title t-green">Methodische Hinweise</div>
-  <p>Dieses Modell rechnet <strong>ohne Diskontierung</strong> und ist auf Plausibilitätsbewertung ausgelegt. Es ist eine Planungshilfe und ersetzt keine rechtliche, aufsichtsrechtliche oder steuerliche Prüfung des Einzelfalls. Im Beispielfall bereitet die KI die Prüfung vor; die Entscheidung über einen Antrag trifft ein Mensch. Trifft ein System Entscheidungen über natürliche Personen ohne inhaltliche menschliche Prüfung, gelten die Grenzen des Art. 22 DSGVO — diese Einordnung gehört vor den Business Case. Der Jahres-ROI bleibt in jedem Fall eine Grösse je Periode und ist mit einer Mindestrendite nicht unmittelbar vergleichbar. Berücksichtigt werden direkte Personalzeitersparnisse auf Basis des <em>aktuellen</em> Vorgangsvolumens.<br> </p>
+  <p>Dieses Modell rechnet <strong>ohne Diskontierung</strong> und ist auf Plausibilitätsbewertung ausgelegt. Es ist eine Planungshilfe und ersetzt keine rechtliche, aufsichtsrechtliche oder steuerliche Prüfung des Einzelfalls. Im Beispielfall bereitet die KI die Prüfung vor; die Entscheidung über einen Antrag trifft ein Mensch. Trifft ein System Entscheidungen über natürliche Personen ohne inhaltliche menschliche Prüfung, gelten die Grenzen des Art. 22 DSGVO — diese Einordnung gehört vor den Business Case. Der Jahres-ROI bleibt in jedem Fall eine Größe je Periode und ist mit einer Mindestrendite nicht unmittelbar vergleichbar. Berücksichtigt werden direkte Personalzeitersparnisse auf Basis des <em>aktuellen</em> Vorgangsvolumens.<br> </p>
   <p class="meth-ueber"><strong>Zwei Sichten auf dieselbe Investition:</strong></p>
   <p> Die <em>Ergebnissicht</em> verteilt die angerechnete CAPEX als kalkulatorische Abschreibung linear über die Nutzungsdauer (CAPEX &divide; Nutzungsdauer je Jahr). Daraus ergibt sich der Gewinn je Jahr. Das ist keine Ergebnisrechnung im Sinne des Rechnungswesens und keine bilanzielle oder steuerliche AfA; genauso geht die CAPEX in die annualisierten, allokierten Kosten KI des Future State ein. Die <em>Zahlungssicht</em> setzt die CAPEX als Auszahlung in Jahr 0 an und nach Ablauf der Nutzungsdauer als Ersatzinvestition in gleicher Höhe — eine vorsichtige Annahme, denn Schulung und Projektzeit fallen beim Ersatz selten in voller Höhe erneut an. Daraus ergibt sich die Amortisation: der Zeitpunkt, an dem die Summe der Rückflüsse die Investition erreicht. Beide Sichten werden getrennt geführt — es gibt keine Doppelzählung. Die Nutzungsdauer beginnt mit Jahr 0; weil nach ihrem Ablauf ersetzt wird, läuft die Abschreibung in jedem Jahr weiter. Strategische Zusatznutzen (Skalierung, Qualität, Time-to-Decision) sind nicht eingerechnet. <strong>Verteilung der Einmal-Kosten:</strong> Über wie viele Jahre sie verteilt werden, bestimmt die jährliche Abschreibung und damit den ROI unmittelbar. Das Feld steht im Reiter „CAPEX &amp; OPEX"; vorgegeben sind drei Jahre, nach Ablauf wird eine Ersatzinvestition in gleicher Höhe unterstellt. Eine längere Nutzungsdauer senkt die jährliche Belastung, bindet aber länger an die Lösung. ROI-Formel: </p>
   <p class="meth-formel"><strong>(jährlicher Nutzen &minus; laufende Kosten &minus; kalkulatorische Abschreibung) &divide; Investitionssumme &times; 100</strong></p>
@@ -851,10 +852,12 @@ Der Rechner f&uuml;hrt in sieben Schritten zum Ergebnis:
   abgebaut, Fremdleistung ersetzt oder messbar Mehrvolumen bewältigt wird. Hier werden 100 % angesetzt — in der Praxis
   liegt der Wert oft bei der Hälfte, und für jeden Prozentpunkt sollte sich eine Umsetzungsmaßnahme benennen lassen.
   </p>
-  <p class="meth-punkt"><em>Dis-Benefits:</em> Was das Vorhaben an anderer Stelle kostet — Nachprüfung, Korrekturen, Fehlerfolgen. Hier null.
+  <p class="meth-punkt"><em>Dis-Benefits:</em> Was das Vorhaben an anderer Stelle kostet — Stichproben und Audits außerhalb des Vorgangs, Korrekturen, Fehlerfolgen. Hier null.
+  Die Prüfzeit im Vorgang selbst ist schon in der Zeitersparnis abgezogen (Reiter 2) und zählt nur einmal.
   </p>
   <p class="meth-punkt"><em>Nutzungsgrad im Einführungsjahr:</em> Eine neue Lösung läuft im ersten Jahr selten voll. Hier rechnet Jahr 0 wie
-  jedes andere; realistisch ist ein Hochlauf über die ersten Quartale, der den Nutzen entsprechend später anfallen lässt.
+  jedes andere; realistisch ist ein Hochlauf über die ersten Quartale, der den Nutzen entsprechend später anfallen lässt und die
+  Amortisation um diese Zeit verlängert.
   </p>
   <p class="meth-punkt"><em>Umlagefaktor:</em> Die Kosten einer KI-Plattform kommen meist mehreren Vorhaben zugute. In einer vollständigen
   Rechnung wird deshalb nur der Anteil angerechnet, der diesem Vorhaben zuzuordnen ist — hier zählen alle Posten zu
@@ -952,7 +955,7 @@ function compute(p){
   // Der Umlagefaktor gilt nur fuer Plattformkosten (Entwicklung, Lizenz-Abos, Cloud).
   // Vorhabenspezifische Posten und nutzungsabhaengige Modellkosten zaehlen immer zu 100 %.
   const capex_total    = p.c_dev + p.c_data + p.c_train + p.c_intern;
-  // Nutzungsabhaengige Modellkosten, Monitoring und Updates sind mit den Lizenzen abgedeckt.
+  // Nutzungsabhaengige Modellkosten stehen in der Lizenz oder im Feld c_infra; Monitoring und Updates sind mit den Lizenzen abgedeckt.
   const token_yr       = 0;
   const opex_fix_total = p.c_lizenz + p.c_infra + p.c_support;
   const opex_total_yr  = opex_fix_total + token_yr;
